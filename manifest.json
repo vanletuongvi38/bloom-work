@@ -1,0 +1,17 @@
+{
+  "name": "Bloomwork",
+  "short_name": "Bloomwork",
+  "description": "Bloomwork – hòn đảo làm việc chibi 3D, nở hoa theo công sức của bạn",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#001949",
+  "theme_color": "#001949",
+  "lang": "vi",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
