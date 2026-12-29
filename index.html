@@ -72,9 +72,6 @@ body.decor #gl{cursor:grab}body.decor #pomo,body.decor .hint{display:none}
 .shopgrid button small{font-weight:700;font-size:12px;color:#b7862b}.shopgrid button[aria-pressed=true]{border-color:transparent;background:var(--btn);color:var(--btnink)}.shopgrid button[aria-pressed=true] small{color:inherit}
 .invh{font-size:16px;margin:14px 0 6px}.invl{display:flex;gap:6px;flex-wrap:wrap}
 @media(max-width:600px){.shopgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#season{font-size:13px}}
-.tagbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}.tagbar .lbl{font-size:13px;color:var(--mute);font-weight:700}
-.tg{border:0;border-radius:999px;padding:3px 10px;min-height:28px;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--rose) 16%,transparent);color:inherit}
-.tg.on{background:var(--rose);color:#fff}.tgs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .linkbtn{border:0;background:none;color:var(--blue);font-weight:700;font-size:14px;padding:6px 0;min-height:36px;text-decoration:underline}body[data-ui=dark] .linkbtn{color:var(--peach)}
 .btn.sm{min-height:36px;padding:5px 12px;font-size:14px;border-radius:12px}
 .ico{border:0;background:none;width:36px;height:36px;border-radius:10px;color:var(--mute);display:grid;place-items:center;flex:none}.ico.on{color:var(--rose)}.ico:hover{background:var(--soft)}
@@ -86,7 +83,9 @@ body.decor #gl{cursor:grab}body.decor #pomo,body.decor .hint{display:none}
 .ptitle{font-size:22px!important;font-weight:700;margin:8px 0 6px}.blk input,.binwrap input{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:9px 12px;font-size:16px;min-height:44px;width:100%}
 #panel textarea.pbody{min-height:320px;margin-top:6px;font-family:inherit;resize:none;overflow:hidden}
 #panel.bignote .hero,#panel.bignote .binwrap,#panel.bignote .blk:not(.pnote),#panel.bignote .cols>div:not(:has(.pnote)){display:none}#panel.bignote .cols{grid-template-columns:minmax(0,1fr)}#panel.bignote .pnote{max-width:760px;width:100%;margin:24px auto 0}#panel.bignote textarea.pbody,#panel.bignote .md{min-height:58vh}
-.phead .short{display:none}.nsave{font-size:13px;font-weight:600;color:var(--mute);margin-left:auto;white-space:nowrap}.nsave.bad{color:var(--rose);white-space:normal}
+.phead .short{display:none}.nsave{font-size:13px;font-weight:600;color:var(--mute);margin-left:auto;white-space:nowrap}.nsave.off:not(.bad){display:none}.guide{margin:12px 0 0}.guide details{margin:0;border:0;border-bottom:1px dashed var(--line);border-radius:0;background:none;padding:2px 0}.guide summary{min-height:48px;font-size:17px;justify-content:space-between;list-style:none}.guide summary::-webkit-details-marker{display:none}.guide summary::after{content:"+";font-size:22px;color:var(--rose);font-weight:700;padding:0 6px}.guide details[open] summary::after{content:"–"}.guide .gd{padding:0 0 12px;font-size:15.5px;line-height:1.6}.guide .gd ul{margin:0;padding-left:20px}.guide .gd li{margin:5px 0}.guide .gd code{background:color-mix(in srgb,var(--peri) 24%,transparent);border-radius:6px;padding:1px 6px;font-size:14px}
+.bkbox{display:grid;gap:6px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--soft);margin:0 0 10px}.bkbox small,.bkbox span{font-size:14px;color:var(--mute)}.bkbox .btn{justify-self:start;margin-top:8px}.hgear{display:flex;align-items:center;gap:4px;margin:-8px 0}.nset{list-style:none;margin:0 0 14px;padding:0}.nset label{display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;gap:2px 14px;padding:9px 0;min-height:52px;cursor:pointer;font-weight:700;line-height:1.35;border-bottom:1px dashed var(--line)}.nset li:last-child label{border:0}.nset small{grid-row:2;font-size:14px;font-weight:500;color:var(--mute)}.nset input{grid-column:2;grid-row:1/3;appearance:none;-webkit-appearance:none;width:46px;height:28px;margin:0;border-radius:99px;background:var(--peri);position:relative;cursor:pointer;transition:background .2s}.nset label:not(:has(small)) input{grid-row:1}.nset input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0a1f4d55;transition:transform .2s}.nset input:checked{background:var(--rose)}.nset input:checked::after{transform:translateX(18px)}
+.nsave.bad{color:var(--rose);white-space:normal}
 .boat,.isle{position:absolute;overflow:visible}.boat{width:30px;height:22px;top:-17px;margin-left:-15px;transition:left .9s cubic-bezier(.4,0,.2,1)}.isle{width:34px;height:24px;right:-44px;top:-13px}.ckprog.all .isle{animation:hopi .8s .8s ease}@keyframes hopi{35%{transform:translateY(-7px)}70%{transform:none}85%{transform:translateY(-3px)}}
 .md{margin-top:8px;padding:14px 16px;border-radius:16px;background:var(--soft);border:1px solid var(--line);min-height:200px;overflow-wrap:anywhere}
 .md h4{font-size:20px;margin:6px 0}.md h5{font-size:17px;margin:6px 0}.md p{margin:2px 0}.md ul{margin:4px 0;padding-left:20px}.md .ck{list-style:none;margin-left:-18px}.md .ck label{display:flex;align-items:flex-start;gap:8px;cursor:pointer;padding:3px 0;min-height:32px}.md .ck input{width:20px;height:20px;min-height:0;padding:0;margin:2px 0 0;flex:none;accent-color:#E17A8D;cursor:pointer}.md .ck.done span{text-decoration:line-through;opacity:.55}
@@ -97,7 +96,7 @@ body.decor #gl{cursor:grab}body.decor #pomo,body.decor .hint{display:none}
 .notesw button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);padding:0;flex:none}
 .notesw button.none{background:repeating-linear-gradient(45deg,var(--soft),var(--soft) 4px,var(--line) 4px,var(--line) 6px)}
 .notesw button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
-.tinted .peek,.tinted .dom{color:#4a5580}.tinted .tg{background:rgba(255,255,255,.6);color:#22305e}.tinted .snip,.tinted code{background:rgba(255,255,255,.55);color:#22305e}
+.tinted .peek,.tinted .dom{color:#4a5580}.tinted .snip,.tinted code{background:rgba(255,255,255,.55);color:#22305e}
 .tinted .del,.tinted .ico,.tinted .btn.ghost,.tinted .mv{color:#22305e}.tinted .btn.ghost,.tinted .mv{background:rgba(255,255,255,.55)}
 .phead>input{flex:1;min-width:160px}
 .scard{border:1px solid var(--line);background:var(--soft);border-radius:16px;padding:10px 12px}
@@ -112,7 +111,7 @@ body.decor #gl{cursor:grab}body.decor #pomo,body.decor .hint{display:none}
 .sres{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px;max-height:55vh;overflow:auto}
 .sitem{width:100%;text-align:left;border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:8px 12px;display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;align-items:center;min-height:48px}
 .shouse{font-weight:700;font-size:13px;color:var(--rose)}.skind{font-size:12px;color:var(--mute);font-weight:700}.stext{grid-column:1/-1;font-size:15px;overflow-wrap:anywhere}
-@media(max-width:600px){.phead .full{display:none}.phead .short{display:inline}.phead .mv{max-width:84px}.binwrap{padding:14px 18px 0}.addlink{grid-template-columns:minmax(0,1fr) auto}.addlink input{grid-column:1/-1}.addlink input:nth-child(2){grid-column:1}}
+@media(max-width:600px){.phead .full{display:none}.phead .short{display:inline}.phead .mv{max-width:84px}.phead .ngear{display:none}.binwrap{padding:14px 18px 0}.addlink{grid-template-columns:minmax(0,1fr) auto}.addlink input{grid-column:1/-1}.addlink input:nth-child(2){grid-column:1}}
 .dlg details{margin:10px 0;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--soft)}
 .dlg summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
 .dlg ol{padding-left:20px;margin:8px 0;font-size:14px}
@@ -126,7 +125,7 @@ body.decor #gl{cursor:grab}body.decor #pomo,body.decor .hint{display:none}
 @media(max-width:600px){.brand p{display:none}.cloudbtn{margin-top:0}.modes button{padding:6px 9px;font-size:13px}.hint{display:none}}
 </style>
 <header class="bar">
-  <div class="brand"><h1>Bloomwork</h1><p id="status">Đang mở đảo…</p><span class="brow"><button class="cloudbtn coin" id="coinbtn" aria-label="Xu và cửa hàng">0 xu</button><button class="cloudbtn" id="decobtn">Trang trí</button><button class="cloudbtn" id="growbtn" aria-label="Mở rộng hoặc thu nhỏ đảo">Mở rộng đảo</button><button class="cloudbtn" id="watchbtn" aria-label="Chế độ ngắm đảo">Ngắm đảo</button><button class="cloudbtn" id="searchbtn" aria-label="Tìm trong đảo (phím /)">Tìm · /</button><button class="cloudbtn" id="cloudbtn" hidden>Đồng bộ</button></span></div>
+  <div class="brand"><h1>Bloomwork</h1><p id="status">Đang mở đảo…</p><span class="brow"><button class="cloudbtn coin" id="coinbtn" aria-label="Xu và cửa hàng">0 xu</button><button class="cloudbtn" id="decobtn">Trang trí</button><button class="cloudbtn" id="growbtn" aria-label="Mở rộng hoặc thu nhỏ đảo">Mở rộng đảo</button><button class="cloudbtn" id="watchbtn" aria-label="Chế độ ngắm đảo">Ngắm đảo</button><button class="cloudbtn" id="searchbtn" aria-label="Tìm trong đảo (phím /)">Tìm · /</button><button class="cloudbtn" id="cloudbtn" hidden>Đồng bộ</button><button class="cloudbtn" id="backbtn" hidden>Sao lưu</button><button class="cloudbtn" id="guidebtn">Hướng dẫn</button></span></div>
   <div class="modes" role="group" aria-label="Bầu trời">
     <button data-m="auto">Theo giờ</button><button data-m="day">Sáng</button><button data-m="dusk">Hoàng hôn</button><button data-m="night">Tối</button>
     <select id="season" aria-label="Mùa và dịp lễ"><option value="auto">Mùa theo lịch</option><option value="spring">Xuân</option><option value="summer">Hạ</option><option value="autumn">Thu</option><option value="winter">Đông</option><option value="xmas">Xem: Giáng sinh</option><option value="tet">Xem: Tết</option><option value="trungthu">Xem: Trung thu</option><option value="none">Tắt mùa & lễ</option></select>
@@ -1155,7 +1154,7 @@ function focusOn(id){const p=id&&PLOTS[houses.get(id)?.plot];
 const panel=$('#panel');let openId=null;$('#scrim').onclick=()=>closePanel();
 function h(tag,props={},...kids){const e=document.createElement(tag);for(const k in props){const v=props[k];if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k.startsWith('aria-')&&typeof v==='boolean')e.setAttribute(k,String(v));else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v);}
   for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}return e;}
-function openHouse(id){if(!houses.has(id))return;if(openId!==id){tagFilter=null;snipEdit=null;linkEdit=null;if(!houses.get(id).pages.some(p=>p.id===pageOpen))pageOpen=null;}openId=id;renderPanel();panel.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.classList.add('sheet');focusOn(id);syncTags();
+function openHouse(id){if(!houses.has(id))return;if(openId!==id){snipEdit=null;linkEdit=null;if(!houses.get(id).pages.some(p=>p.id===pageOpen))pageOpen=null;}openId=id;renderPanel();panel.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.classList.add('sheet');focusOn(id);syncTags();
   const m=models.get(id);if(m)m.pop=1;}
 function closePanel(){openId=null;noteBig=false;panel.classList.remove('open');panel.setAttribute('aria-hidden','true');document.body.classList.remove('sheet');focusOn(null);syncTags();}
 const mins=(hid,days)=>{let s=0;const d=new Date();for(let i=0;i<days;i++){const k=todayKey(new Date(d.getFullYear(),d.getMonth(),d.getDate()-i));s+=(settings.log[k]||{})[hid]||0;}return s;};
@@ -1414,16 +1413,13 @@ function beachBlock(hs){const B=hs.beach;if(bch.hid!==hs.id){bch.hid=hs.id;bch.i
     reduce?setTimeout(()=>requestAnimationFrame(run),400):requestAnimationFrame(run);};
   requestAnimationFrame(run);return sec;}
 /* ---------- storage helpers: tags, pins, bin, markdown ---------- */
-let tagFilter=null,pageOpen=null,pageView=false,snipEdit=null,linkEdit=null;
-const parseTags=str=>[...new Set((String(str).match(/#?[^\s#,]+/g)||[]).map(t=>t.replace(/^#/,'').toLowerCase()))].filter(Boolean).slice(0,8);
-const hasTag=it=>!tagFilter||(it.tags||[]).includes(tagFilter);
+let pageOpen=null,pageView=false,snipEdit=null,linkEdit=null;
 const byPin=arr=>[...arr].sort((a,b)=>(b.pin-a.pin)||(b.upd-a.upd));
 const NOTEC=[['','Mặc định'],['#fff3b0','Vàng'],['#ffd6e0','Hồng'],['#d4f3e8','Bạc hà'],['#d6e6ff','Xanh'],['#e6dcff','Tím'],['#ffe1c7','Cam']];
 function colorRow(cur,pick){return h('div',{class:'notesw',role:'group','aria-label':'Màu ghi chú'},...NOTEC.map(([c,n])=>{const b=h('button',{type:'button','aria-label':'Màu '+n,'aria-pressed':cur===c,title:n,onclick:()=>pick(c)});if(c)b.style.background=c;else b.classList.add('none');return b;}));}
 const tint=(el,c)=>{if(c){el.style.background=c;el.style.color='#22305e';el.style.borderColor='transparent';el.classList.add('tinted');}return el;};
 const KIND={todo:'Việc',link:'Link',page:'Trang',snip:'Đoạn trích',card:'Thẻ'};
 function toBin(hs,k,v,why='del'){if(v)hs.bin.push({k,v,at:Date.now(),why});}
-const tagRow=tags=>(tags&&tags.length)?h('span',{class:'tgs'},...tags.map(t=>h('button',{class:'tg'+(tagFilter===t?' on':''),onclick:e=>{e.stopPropagation();tagFilter=tagFilter===t?null:t;renderPanel();}},'#'+t))):null;
 const PIN='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M14 3l7 7-2.5.8-3.7 3.7.4 4.5-1.7 1.7-4-4-5 5H3v-1.5l5-5-4-4L5.7 9.5l4.5.4L13.9 6.2z"/></svg>';
 function pinBtn(it,hs,redraw){const b=h('button',{class:'ico'+(it.pin?' on':''),'aria-label':it.pin?'Bỏ ghim':'Ghim','aria-pressed':it.pin});b.innerHTML=PIN;b.onclick=e=>{e.stopPropagation();it.pin=!it.pin;it.upd=it.upd||Date.now();save(hs.id);redraw();};return b;}
 function moveSel(hs,arrKey,it,blockKey,redraw){const others=[...houses.values()].filter(x=>x.id!==hs.id);if(!others.length)return null;
@@ -1457,13 +1453,22 @@ function todoBlock(hs){const sec=h('section',{class:'blk'});
 const BOAT='<svg class="boat" viewBox="0 0 46 34" aria-hidden="true"><path d="M23 2L34 20H12z M3 18l9 2h22l9-2-8 13H11z" fill="#fff" stroke="#22305e" stroke-width="2" stroke-linejoin="round"/></svg>';
 const ISLE='<svg class="isle" viewBox="0 0 34 24" aria-hidden="true"><path d="M1 17q16-9 32 0-4 6-16 6T1 17z" fill="#9fd89a"/><path d="M3 19q14 5 28 0-4 4-14 4T3 19z" fill="#8D9AC5"/><path d="M12 15V9" stroke="#8d6a3c" stroke-width="2"/><circle cx="12" cy="7" r="5" fill="#5fae6b"/><path d="M19 15v-5h7v5z" fill="#fff3e6"/><path d="M17.500 10.500L22.500 5l5 5.500z" fill="#E17A8D"/></svg>';
 const BIGI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>',SMALLI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10h-6V4M14 10l6-6M4 14h6v6M10 14l-6 6"/></svg>';
+/* note features the person can hide; settings.noff holds the hidden ones and syncs with the island settings */
+const NOTEF=[['big','Nút phóng to',''],['pin','Nút ghim','Trang đã ghim vẫn nằm trên đầu'],['move','Chuyển sang nhà khác',''],['color','Hàng màu','Trang đã tô vẫn giữ màu'],['ck','Nút thêm checklist','Vẫn gõ [ ] để tạo ô tích được'],['enter','Enter ra ô tích mới',''],['prog','Tiến độ và thuyền giấy',''],['saved','Chữ "Đã lưu"','Khi lưu bị lỗi vẫn hiện để báo bạn']];
+const nOn=k=>!(settings.noff||[]).includes(k);
+const GEAR='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg>';
+function gearBtn(){const b=h('button',{class:'ico ngear','aria-label':'Cài đặt note',title:'Cài đặt note',onclick:openNoteSet});b.innerHTML=GEAR;return b;}
+function openNoteSet(){const set=(k,on)=>{settings.noff=NOTEF.map(f=>f[0]).filter(x=>x===k?!on:!nOn(x));if(!nOn('big'))noteBig=false;saveSettings();renderPanel();};
+  const list=h('ul',{class:'nset'}),fill=()=>list.replaceChildren(...NOTEF.map(([k,t,d])=>{const c=h('input',{type:'checkbox',role:'switch'});c.checked=nOn(k);c.onchange=()=>set(k,c.checked);return h('li',{},h('label',{},h('span',{text:t}),d?h('small',{text:d}):null,c));}));fill();
+  dlg.replaceChildren(h('h2',{},'Cài đặt note'),h('p',{class:'sub',style:'margin:-6px 0 6px',text:'Tắt món nào thì món đó ẩn khỏi note ở mọi nhà. Nội dung note không bị ảnh hưởng.'}),list,
+    h('div',{class:'foot'},h('div',{class:'r'},h('button',{class:'btn ghost',onclick:()=>{settings.noff=[];saveSettings();renderPanel();fill();}},'Hiện hết'),h('button',{class:'btn',onclick:closeModal},'Xong'))));modal.classList.add('open');list.querySelector('input').focus();}
 let noteBig=false;var noteTxt='Đã lưu';
 function noteSt(s){noteTxt=s;const e=document.querySelector('#panel .nsave');if(e){e.textContent=s;e.classList.toggle('bad',/^Chưa/.test(s));}}
 /* textarea grows with its text, without moving the panel */
 function growTa(ta){if(!ta||!ta.isConnected)return;const y=panel.scrollTop;ta.style.height='auto';ta.style.height=ta.scrollHeight+ta.offsetHeight-ta.clientHeight+'px';panel.scrollTop=y;}
 addEventListener('resize',()=>growTa(document.querySelector('#panel .pbody')));
 /* Enter on a checklist line starts the next box; on an empty box it ends the list */
-function ckEnter(e,ta){if(e.key!=='Enter'||e.shiftKey||e.metaKey||e.ctrlKey||e.altKey||e.isComposing||e.keyCode===229||ta.selectionStart!==ta.selectionEnd)return;
+function ckEnter(e,ta){if(!nOn('enter')||e.key!=='Enter'||e.shiftKey||e.metaKey||e.ctrlKey||e.altKey||e.isComposing||e.keyCode===229||ta.selectionStart!==ta.selectionEnd)return;
   const v=ta.value,a=ta.selectionStart,ls=v.lastIndexOf('\n',a-1)+1;let le=v.indexOf('\n',a);if(le<0)le=v.length;const m=v.slice(ls,le).match(/^(\s*(?:[-*]\s+)?)\[(?: |x)\]\s*/i);if(!m||a<ls+m[0].length)return;
   e.preventDefault();const empty=!v.slice(ls+m[0].length,le).trim(),ins=empty?'':'\n'+m[1]+'[ ] ';if(empty)ta.setSelectionRange(ls,le);
   let ok=false;try{ok=document.execCommand(empty?'delete':'insertText',false,ins);}catch(_){}
@@ -1484,46 +1489,46 @@ function pagesBlock(hs){const sec=h('section',{class:'blk pnote'});
       const insCk=()=>{const v=ta.value,a=ta.selectionStart,ls=v.lastIndexOf('\n',a-1)+1;let le=v.indexOf('\n',a);if(le<0)le=v.length;const full=v.slice(ls,le).trim();if(full)ta.setRangeText('\n[ ] ',le,le,'end');else ta.setRangeText('[ ] ',a,ta.selectionEnd,'end');pg.body=ta.value;touch();growTa(ta);ta.focus();};
       const editBar=h('div',{class:'phead',style:'margin-top:6px'},h('button',{class:'btn ghost sm',onclick:insCk,'aria-label':'Chèn dòng checklist'},'+ Checklist'),h('small',{class:'pck',text:'Gõ [ ] để tạo ô tích, [x] là đã xong'}));
       title.oninput=()=>{pg.t=title.value;touch();};ta.onkeydown=e=>ckEnter(e,ta);ta.oninput=()=>{pg.body=ta.value;touch();growTa(ta);if(ta.selectionEnd===ta.value.length){const d=ta.getBoundingClientRect().bottom-panel.getBoundingClientRect().bottom+18;if(d>0)panel.scrollTop+=d;}};
-      sec.replaceChildren(...[h('div',{class:'phead'},h('button',{class:'linkbtn',onclick:()=>{pageOpen=null;draw();}},'← ',h('span',{class:'full'},'Tất cả trang'),h('span',{class:'short'},'Trang')),h('span',{class:'grow'}),bigB,pinBtn(pg,hs,draw),moveSel(hs,'pages',pg,'notes',()=>{pageOpen=null;renderPanel();}),
+      sec.replaceChildren(...[h('div',{class:'phead'},h('button',{class:'linkbtn',onclick:()=>{pageOpen=null;draw();}},'← ',h('span',{class:'full'},'Tất cả trang'),h('span',{class:'short'},'Trang')),h('span',{class:'grow'}),gearBtn(),nOn('big')?bigB:null,nOn('pin')?pinBtn(pg,hs,draw):null,nOn('move')?moveSel(hs,'pages',pg,'notes',()=>{pageOpen=null;renderPanel();}):null,
           h('button',{class:'btn ghost sm',onclick:()=>{pageView=!pageView;draw();}},pageView?'Sửa':'Xem'),h('button',{class:'del','aria-label':'Xoá trang',onclick:()=>{toBin(hs,'page',hs.pages.splice(hs.pages.indexOf(pg),1)[0]);pageOpen=null;save(hs.id);renderPanel();toast('Đã chuyển trang vào thùng rác');}},'×')),
-        title,h('div',{class:'phead'},colorRow(pg.color,c=>{pg.color=c;touch();draw();}),h('small',{class:'nsave'+(/^Chưa/.test(noteTxt)?' bad':''),role:'status',text:noteTxt})),pageView?prog:null,pageView?tint(view,pg.color):editBar,pageView?ckRow:tint(ta,pg.color)].filter(Boolean));if(!pageView){if(ta.isConnected)growTa(ta);else requestAnimationFrame(()=>growTa(ta));if(!pg.body)ta.focus();}return;}
+        title,h('div',{class:'phead'},nOn('color')?colorRow(pg.color,c=>{pg.color=c;touch();draw();}):null,h('small',{class:'nsave'+(nOn('saved')?'':' off')+(/^Chưa/.test(noteTxt)?' bad':''),role:'status',text:noteTxt})),pageView&&nOn('prog')?prog:null,pageView?tint(view,pg.color):nOn('ck')?editBar:null,pageView?(nOn('ck')?ckRow:null):tint(ta,pg.color)].filter(Boolean));if(!pageView){if(ta.isConnected)growTa(ta);else requestAnimationFrame(()=>growTa(ta));if(!pg.body)ta.focus();}return;}
     const list=byPin(hs.pages);
-    sec.replaceChildren(h('h3',{},BLOCKS.notes,h('small',{text:hs.pages.length?hs.pages.length+' trang':''})),
+    sec.replaceChildren(h('h3',{},BLOCKS.notes,h('span',{class:'hgear'},h('small',{text:hs.pages.length?hs.pages.length+' trang':''}),gearBtn())),
       h('div',{class:'row2'},h('button',{class:'btn',onclick:()=>{const p={id:uid(),t:'',body:'',tags:[],pin:false,upd:Date.now()};hs.pages.push(p);pageOpen=p.id;pageView=false;save(hs.id);draw();}},'+ Trang mới')),
       h('ul',{class:'cardsl'},...(list.length?list.map(p=>h('li',{},tint(h('button',{class:'pcard',onclick:()=>{pageOpen=p.id;pageView=!!p.body;draw();}},
-          h('strong',{text:(p.pin?'· ':'')+(p.t||'Không tiêu đề')}),h('span',{class:'peek',text:p.body.replace(/\[[ x]\]\s*/gi,'').replace(/[#*`\-\[\]]/g,'').slice(0,90)||'Trống'}),(c=>c.n?h('span',{class:'pck',text:'☑ '+c.d+'/'+c.n+' xong'}):null)(ckCount(p.body))),p.color))):
+          h('strong',{text:(p.pin?'· ':'')+(p.t||'Không tiêu đề')}),h('span',{class:'peek',text:p.body.replace(/\[[ x]\]\s*/gi,'').replace(/[#*`\-\[\]]/g,'').slice(0,90)||'Trống'}),(c=>c.n&&nOn('prog')?h('span',{class:'pck',text:'☑ '+c.d+'/'+c.n+' xong'}):null)(ckCount(p.body))),p.color))):
         [h('li',{},h('p',{class:'empty',text:'Mỗi nhà có nhiều trang: mẫu câu, lỗi hay sai, kế hoạch… Bấm “Trang mới” nhé.'}))])));};
   draw();return sec;}
 
 function snipsBlock(hs){const sec=h('section',{class:'blk'});
   const draw=()=>{const ed=snipEdit&&hs.snips.find(x=>x.id===snipEdit);
-    const t=h('input',{placeholder:'Tên (tuỳ chọn)','aria-label':'Tên đoạn trích',maxlength:80,value:ed?ed.t:''}),body=h('textarea',{class:'sbody',placeholder:'Dán câu hay, mẫu email, đoạn code…','aria-label':'Nội dung đoạn trích'}),tg=h('input',{placeholder:'Nhãn: #email #kaiwa','aria-label':'Nhãn',value:ed?ed.tags.map(x=>'#'+x).join(' '):''});
+    const t=h('input',{placeholder:'Tên (tuỳ chọn)','aria-label':'Tên đoạn trích',maxlength:80,value:ed?ed.t:''}),body=h('textarea',{class:'sbody',placeholder:'Dán câu hay, mẫu email, đoạn code…','aria-label':'Nội dung đoạn trích'});
     if(ed)body.value=ed.body;let scol=ed?ed.color:'';const crow=()=>colorRow(scol,c=>{scol=c;cbox.replaceChildren(crow());});const cbox=h('div',{},crow());
-    const saveS=()=>{const v=body.value.trim();if(!v)return;if(ed){Object.assign(ed,{t:t.value.trim(),body:v,tags:parseTags(tg.value),upd:Date.now(),color:scol});snipEdit=null;}else hs.snips.push({id:uid(),t:t.value.trim(),body:v,tags:parseTags(tg.value),pin:false,upd:Date.now(),color:scol});save(hs.id);renderPanel();};
-    const list=byPin(hs.snips).filter(hasTag);
+    const saveS=()=>{const v=body.value.trim();if(!v)return;if(ed){Object.assign(ed,{t:t.value.trim(),body:v,upd:Date.now(),color:scol});snipEdit=null;}else hs.snips.push({id:uid(),t:t.value.trim(),body:v,tags:[],pin:false,upd:Date.now(),color:scol});save(hs.id);renderPanel();};
+    const list=byPin(hs.snips);
     sec.replaceChildren(h('h3',{},BLOCKS.snips,h('small',{text:hs.snips.length?hs.snips.length+' đoạn':''})),
-      h('details',{class:'more',open:!!ed},h('summary',{},ed?'Sửa đoạn trích':'+ Thêm đoạn trích'),t,body,tg,cbox,h('div',{class:'row2'},h('button',{class:'btn',onclick:saveS},ed?'Lưu thay đổi':'Lưu'),ed?h('button',{class:'btn ghost',onclick:()=>{snipEdit=null;draw();}},'Thôi'):'')),
+      h('details',{class:'more',open:!!ed},h('summary',{},ed?'Sửa đoạn trích':'+ Thêm đoạn trích'),t,body,cbox,h('div',{class:'row2'},h('button',{class:'btn',onclick:saveS},ed?'Lưu thay đổi':'Lưu'),ed?h('button',{class:'btn ghost',onclick:()=>{snipEdit=null;draw();}},'Thôi'):'')),
       h('ul',{class:'cardsl'},...(list.length?list.map(x=>{const cp=h('button',{class:'btn sm',onclick:async()=>{try{await navigator.clipboard.writeText(x.body);cp.textContent='Đã chép';}catch(e){const r=document.createRange();r.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(r);cp.textContent='Đã bôi đen, nhấn Ctrl+C';}setTimeout(()=>cp.textContent='Chép',1600);}},'Chép');
         const pre=h('pre',{class:'snip',text:x.body});
         return tint(h('li',{class:'scard'},h('div',{class:'phead'},h('strong',{class:'grow',text:x.t||'Đoạn trích'}),cp,pinBtn(x,hs,draw),h('button',{class:'btn ghost sm',onclick:()=>{snipEdit=x.id;draw();}},'Sửa'),moveSel(hs,'snips',x,'snips',renderPanel),
-          h('button',{class:'del','aria-label':'Xoá đoạn trích',onclick:()=>{toBin(hs,'snip',hs.snips.splice(hs.snips.indexOf(x),1)[0]);save(hs.id);renderPanel();}},'×')),pre,tagRow(x.tags)),x.color);}):
-        [h('li',{},h('p',{class:'empty',text:tagFilter?'Không có đoạn nào gắn #'+tagFilter+'.':'Cất những câu dùng đi dùng lại, bấm Chép là xong.'}))])));};
+          h('button',{class:'del','aria-label':'Xoá đoạn trích',onclick:()=>{toBin(hs,'snip',hs.snips.splice(hs.snips.indexOf(x),1)[0]);save(hs.id);renderPanel();}},'×')),pre),x.color);}):
+        [h('li',{},h('p',{class:'empty',text:'Cất những câu dùng đi dùng lại, bấm Chép là xong.'}))])));};
   draw();return sec;}
 
 function linksBlock(hs){const sec=h('section',{class:'blk'});
   const draw=()=>{const ed=linkEdit&&hs.links.find(x=>x.id===linkEdit);
-    const tI=h('input',{placeholder:'Tên link','aria-label':'Tên link',maxlength:80,value:ed?ed.t:''}),uI=h('input',{placeholder:'https://…','aria-label':'Địa chỉ',inputmode:'url',value:ed?ed.u:''}),gI=h('input',{placeholder:'Nhãn: #video','aria-label':'Nhãn link',value:ed?ed.tags.map(x=>'#'+x).join(' '):''});
+    const tI=h('input',{placeholder:'Tên link','aria-label':'Tên link',maxlength:80,value:ed?ed.t:''}),uI=h('input',{placeholder:'https://…','aria-label':'Địa chỉ',inputmode:'url',value:ed?ed.u:''});
     const addL=()=>{let u=uI.value.trim();if(!u)return;if(!/^[a-z]+:\/\//i.test(u))u='https://'+u;const t=tI.value.trim()||u.replace(/^https?:\/\//,'').slice(0,60);
-      if(ed){Object.assign(ed,{t,u,tags:parseTags(gI.value),upd:Date.now()});linkEdit=null;save(hs.id);syncTags();renderPanel();toast('Đã lưu link');return;}
-      hs.links.push({id:uid(),t,u,tags:parseTags(gI.value),pin:false,upd:Date.now()});save(hs.id);renderPanel();setTimeout(()=>{const x=panel.querySelector('input[aria-label="Tên link"]');if(x)x.focus();});};
-    uI.onkeydown=tI.onkeydown=gI.onkeydown=e=>{if(e.key==='Enter')addL();if(e.key==='Escape'&&ed){linkEdit=null;draw();}};
-    const list=byPin(hs.links).filter(hasTag);
+      if(ed){Object.assign(ed,{t,u,upd:Date.now()});linkEdit=null;save(hs.id);syncTags();renderPanel();toast('Đã lưu link');return;}
+      hs.links.push({id:uid(),t,u,tags:[],pin:false,upd:Date.now()});save(hs.id);renderPanel();setTimeout(()=>{const x=panel.querySelector('input[aria-label="Tên link"]');if(x)x.focus();});};
+    uI.onkeydown=tI.onkeydown=e=>{if(e.key==='Enter')addL();if(e.key==='Escape'&&ed){linkEdit=null;draw();}};
+    const list=byPin(hs.links);
     const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return u;}};
-    sec.replaceChildren(h('h3',{},BLOCKS.links,h('small',{text:hs.links.length?hs.links.length+' link':''})),h('div',{class:'addlink'+(ed?' editing':'')},tI,uI,gI,h('button',{class:'btn',onclick:addL,'aria-label':ed?'Lưu link':'Thêm link'},ed?'Lưu':'+'),ed?h('button',{class:'btn ghost',onclick:()=>{linkEdit=null;draw();}},'Thôi'):''),
+    sec.replaceChildren(h('h3',{},BLOCKS.links,h('small',{text:hs.links.length?hs.links.length+' link':''})),h('div',{class:'addlink'+(ed?' editing':'')},tI,uI,h('button',{class:'btn',onclick:addL,'aria-label':ed?'Lưu link':'Thêm link'},ed?'Lưu':'+'),ed?h('button',{class:'btn ghost',onclick:()=>{linkEdit=null;draw();}},'Thôi'):''),
       h('ul',{class:'list'},...(list.length?list.map(l=>{const d=dom(l.u);const av=h('span',{class:'fav',text:(d[0]||'?').toUpperCase()});av.style.background='hsl('+([...d].reduce((a,c)=>a+c.charCodeAt(0),0)%360)+' 60% 80%)';
-        return h('li',{},av,h('div',{class:'grow'},/^https:\/\//i.test(l.u)?h('a',{href:l.u,target:'_blank',rel:'noopener',text:l.t}):h('span',{text:l.t}),h('span',{class:'dom',text:d}),tagRow(l.tags)),
+        return h('li',{},av,h('div',{class:'grow'},/^https:\/\//i.test(l.u)?h('a',{href:l.u,target:'_blank',rel:'noopener',text:l.t}):h('span',{text:l.t}),h('span',{class:'dom',text:d})),
           pinBtn(l,hs,draw),h('button',{class:'btn ghost sm','aria-label':'Sửa link '+l.t,onclick:()=>{linkEdit=l.id;draw();setTimeout(()=>{const x=sec.querySelector('input[aria-label="Tên link"]');if(x){x.focus();x.select();}});}},'Sửa'),moveSel(hs,'links',l,'links',renderPanel),h('button',{class:'del','aria-label':'Xoá link '+l.t,onclick:()=>{if(linkEdit===l.id)linkEdit=null;toBin(hs,'link',hs.links.splice(hs.links.indexOf(l),1)[0]);save(hs.id);renderPanel();}},'×'));}):
-        [h('li',{},h('p',{class:'empty',text:tagFilter?'Không có link nào gắn #'+tagFilter+'.':'Lưu tài liệu, video, trang hay dùng ở đây.'}))])));};
+        [h('li',{},h('p',{class:'empty',text:'Lưu tài liệu, video, trang hay dùng ở đây.'}))])));};
   draw();return sec;}
 
 function binBlock(hs){if(!hs.bin.length)return null;
@@ -1537,15 +1542,12 @@ function binBlock(hs){if(!hs.bin.length)return null;
 
 function renderPanel(){
   panel.classList.remove('bignote');const hs=houses.get(openId);if(!hs){closePanel();return;}
-  const allTags=[...new Set([...hs.snips,...hs.links].flatMap(x=>x.tags||[]))].sort();
-  if(tagFilter&&!allTags.includes(tagFilter))tagFilter=null;
   const cnt=[[hs.pages.length,'trang'],[hs.snips.length,'đoạn trích'],[hs.links.length,'link'],[hs.cards.length,'thẻ'],[hs.todos.length,'việc']].filter(x=>x[0]).map(x=>x[0]+' '+x[1]).join(' · ');
   const hero=[h('div',{class:'ph-head'},h('div',{},h('p',{class:'kind',text:STYLES[hs.style]+(cnt?' · '+cnt:'')}),h('h2',{text:hs.name}),hs.sub?h('p',{class:'sub',text:hs.sub}):null),
       h('button',{class:'x','aria-label':'Đóng',onclick:closePanel},'×')),
     h('div',{class:'stats'},h('span',{class:'chip'},'Hôm nay ',h('strong',{text:mins(hs.id,1)}),' phút'),h('span',{class:'chip'},'7 ngày ',h('strong',{text:mins(hs.id,7)}),' phút')),
     h('div',{class:'acts'},h('button',{class:'btn',onclick:()=>{pomo.hid=hs.id;$('#phouse').value=hs.id;if(!pomo.run)togglePomo();else savePomo();toast('Bắt đầu tập trung ở '+hs.name);}},'Bấm giờ ở đây'),
-      h('button',{class:'btn ghost',onclick:()=>openEdit(hs.id)},'Sửa nhà'),h('button',{class:'btn ghost',onclick:()=>openSearch()},'Tìm trong đảo')),
-    allTags.length?h('div',{class:'tagbar'},h('span',{class:'lbl',text:'Lọc theo nhãn:'}),...allTags.map(t=>h('button',{class:'tg'+(tagFilter===t?' on':''),onclick:()=>{tagFilter=tagFilter===t?null:t;renderPanel();}},'#'+t)),tagFilter?h('button',{class:'linkbtn',onclick:()=>{tagFilter=null;renderPanel();}},'Bỏ lọc'):null):null];
+      h('button',{class:'btn ghost',onclick:()=>openEdit(hs.id)},'Sửa nhà'),h('button',{class:'btn ghost',onclick:()=>openSearch()},'Tìm trong đảo'))];
   const B=hs.blocks,L=[],R=[];
   if(B.cards)L.push(cardsBlock(hs));if(B.sounds)L.push(soundsBlock());if(B.beach)L.push(beachBlock(hs));
   if(B.todo)(L.length?R:L).push(todoBlock(hs));
@@ -1566,9 +1568,9 @@ function openSearch(){
     const out=[];const hit=(hs,kind,text,extra,open)=>{const i=text.toLowerCase().indexOf(q);if(i<0)return;out.push({hs,kind,snip:(i>30?'…':'')+text.slice(Math.max(0,i-30),i+60),open});};
     for(const hs of houses.values()){hit(hs,'Nhà',hs.name+' '+hs.sub,'',null);
       hs.todos.forEach(t=>hit(hs,'Việc',t.t));hs.pages.forEach(p=>hit(hs,'Trang',(p.t?p.t+' — ':'')+p.body.replace(/[#*`]|\[[ x]\]/gi,'').replace(/\n+/g,' · '),'',()=>{pageOpen=p.id;pageView=true;}));
-      hs.snips.forEach(x=>hit(hs,'Đoạn trích',(x.t?x.t+' — ':'')+x.body.replace(/\n+/g,' · ')+(x.tags.length?' #'+x.tags.join(' #'):'')));hs.links.forEach(l=>hit(hs,'Link',l.t+' · '+l.u+(l.tags.length?' #'+l.tags.join(' #'):'')));
+      hs.snips.forEach(x=>hit(hs,'Đoạn trích',(x.t?x.t+' — ':'')+x.body.replace(/\n+/g,' · ')));hs.links.forEach(l=>hit(hs,'Link',l.t+' · '+l.u));
       hs.cards.forEach(c=>hit(hs,'Thẻ',c.f+' '+c.r+' '+c.b));}
-    res.replaceChildren(...(out.length?out.slice(0,60).map(r=>h('li',{},h('button',{class:'sitem',onclick:()=>{closeModal();tagFilter=null;pageOpen=null;if(r.open)r.open();openHouse(r.hs.id);}},
+    res.replaceChildren(...(out.length?out.slice(0,60).map(r=>h('li',{},h('button',{class:'sitem',onclick:()=>{closeModal();pageOpen=null;if(r.open)r.open();openHouse(r.hs.id);}},
       h('span',{class:'shouse',text:r.hs.name}),h('span',{class:'skind',text:r.kind}),h('span',{class:'stext',text:r.snip})))):[h('li',{},h('p',{class:'empty',text:'Không thấy gì khớp với “'+inp.value.trim()+'”.'}))]));};
   inp.oninput=run;run();
   dlg.replaceChildren(h('h2',{},'Tìm trong đảo'),inp,res,h('div',{class:'foot'},h('div',{class:'r'},h('button',{class:'btn ghost',onclick:closeModal},'Đóng'))));
@@ -1637,38 +1639,52 @@ let tt;function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('sh
 
 /* ---------- storage ---------- */
 let ready=false;
-function setStatus(s){status.textContent=s;noteSt(/^Chưa/.test(s)?s:s==='Đang lưu…'?s:'Đã lưu');}
-const okStatus=()=>setStatus(store.mode==='db'?'Đã lưu vào kho của trang':store.mode==='supa'?'Đã đồng bộ đám mây':'Đang lưu trên trình duyệt này');
-function save(id,delay=500){dirty.add(id);clearTimeout(timers[id]);timers[id]=setTimeout(async()=>{
+function setStatus(s){status.textContent=s;noteSt(/^Chưa|^Mất mạng/.test(s)?s:s==='Đang lưu…'?s:'Đã lưu');}
+const okStatus=()=>setStatus(store.mode==='db'?'Đã lưu vào kho của trang':store.mode==='supa'?(live?'Đã đồng bộ đám mây':'Đang nối đám mây…'):'Đang lưu trên trình duyệt này');
+function save(id,delay=500){dirty.add(id);clearTimeout(timers[id]);if(store.mode==='supa')keepSoon();timers[id]=setTimeout(async()=>{
+  if(store.mode==='supa'){setStatus('Đang lưu…');return pushHouse(id);}
   const hs=houses.get(id);setStatus('Đang lưu…');
-  try{if(store.mode==='db'){if(hs)await store.db.doc('ws/main/houses/'+id).set(clean(hs));}else if(store.mode==='supa'){if(hs){const r=await store.sb.from('houses').upsert({user_id:store.uid,id,data:clean(hs),updated_at:new Date().toISOString()});if(r.error)throw r.error;}}else saveLocal();okStatus();}
+  try{if(store.mode==='db'){if(hs)await store.db.doc('ws/main/houses/'+id).set(clean(hs));}else if(!saveLocal())throw new Error('full');okStatus();}
   catch(e){setStatus('Chưa lưu được, sẽ thử lại');setTimeout(()=>save(id),4000);return;}
   dirty.delete(id);},delay);}
 async function removeHouse(id){houses.delete(id);dropModel(id);syncTags();clearTimeout(timers[id]);dirty.add(id);
-  try{if(store.mode==='db')await store.db.doc('ws/main/houses/'+id).delete();else if(store.mode==='supa'){const r=await store.sb.from('houses').delete().eq('id',id);if(r.error)throw r.error;}else saveLocal();okStatus();}catch(e){setStatus('Chưa xoá được trên kho');}dirty.delete(id);}
-let setT;function saveSettings(){settingsDirty=true;clearTimeout(setT);setT=setTimeout(async()=>{
+  if(store.mode==='supa'){delete pend.h[id];pend.del[id]=1;keepPend();return pushDel(id);}
+  try{if(store.mode==='db')await store.db.doc('ws/main/houses/'+id).delete();else saveLocal();okStatus();}catch(e){setStatus('Chưa xoá được trên kho');}dirty.delete(id);}
+let setT;function saveSettings(){settingsDirty=true;clearTimeout(setT);if(store.mode==='supa')keepSoon();setT=setTimeout(async()=>{
   const keep=Object.keys(settings.log).sort().slice(-60);const log={};for(const k of keep)log[k]=settings.log[k];settings.log=log;
-  const P=settingsPayload();try{if(store.mode==='db')await store.db.doc('ws/settings').set(P);else if(store.mode==='supa')await store.sb.from('settings').upsert({user_id:store.uid,data:P,updated_at:new Date().toISOString()});else saveLocal();}catch(e){}settingsDirty=false;},300);}
+  if(store.mode==='supa')return pushSettings();
+  const P=settingsPayload();try{if(store.mode==='db')await store.db.doc('ws/settings').set(P);else saveLocal();}catch(e){}settingsDirty=false;},300);}
+/* leaving the page: write what is still waiting, at once */
+function flushNow(){if(!ready)return;if(store.mode==='local'){if(dirty.size||settingsDirty)saveLocal();}else if(store.mode==='supa')keepPend();}
+addEventListener('pagehide',flushNow);document.addEventListener('visibilitychange',()=>{if(document.hidden)flushNow();else if(store.mode==='supa')wakeCloud();});
 let settingsDirty=false;
-function settingsPayload(){return JSON.parse(JSON.stringify({log:settings.log,total:settings.total||0,coins:settings.coins==null?null:settings.coins,items:settings.items||[],ring:islR}));}
-function applySettings(d){if(!d)return;if(settingsDirty)return;settings.log=JSON.parse(JSON.stringify(d.log||{}));settings.total=+d.total||0;if(d.coins!=null)settings.coins=+d.coins||0;
+function settingsPayload(){return JSON.parse(JSON.stringify({log:settings.log,total:settings.total||0,coins:settings.coins==null?null:settings.coins,items:settings.items||[],ring:islR,noff:settings.noff||[]}));}
+function applySettings(d){if(!d)return;if(settingsDirty)return;settings.log=JSON.parse(JSON.stringify(d.log||{}));settings.total=+d.total||0;if(d.coins!=null)settings.coins=+d.coins||0;if(Array.isArray(d.noff))settings.noff=d.noff.filter(k=>NOTEF.some(f=>f[0]===k));
   if(d.ring!=null){const rr=Math.max(Math.min(RINGS.length-1,d.ring|0),ringNeed());if(rr!==islR)setRing(rr,false,!ready);}const L=RINGS[RINGS.length-1].H-.8;
   if(Array.isArray(d.items))settings.items=d.items.filter(it=>it&&ITEMS[it.k]).map(it=>({id:String(it.id||uid()),k:it.k,x:Math.max(-L,Math.min(L,+it.x||0)),z:Math.max(-L,Math.min(L,+it.z||0)),r:+it.r||0,placed:it.placed!==false}));
   ensureCoins();syncItems();drawToday();}
 function ensureCoins(){if(settings.coins==null)settings.coins=100+(settings.total||0);fmtCoins();}
-function saveLocal(){lsSet('island-ws-v1',Object.assign({houses:[...houses.values()].map(clean)},settingsPayload()));}
+function lsPut(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+function saveLocal(){return lsPut('island-ws-v1',Object.assign({houses:[...houses.values()].map(clean)},settingsPayload()));}
 function setLoaded(){if(ready)return;ready=true;okStatus();syncTags();if(!lsGet('island-hint')){toast('Bấm vào một ngôi nhà để mở · dấu + để xây nhà mới');lsSet('island-hint',1);}}
 function fixPlots(){const used=new Set();for(const hs of houses.values()){if(hs.plot<0||hs.plot>=PLOTS.length||used.has(hs.plot)){const free=i=>!used.has(i)&&![...houses.values()].some(o=>o!==hs&&o.plot===i);let f=PLOTS.findIndex((_,i)=>i<NP()&&free(i));if(f<0)f=PLOTS.findIndex((_,i)=>free(i));hs.plot=f;}used.add(hs.plot);}}
 /* never hide a house: if a house sits on an outer plot (another device grew the island), open that ring here too */
 function ringNeed(){let need=0;for(const hs of houses.values())if(hs.plot>=0)need=Math.max(need,ringOf(hs.plot));return need;}
 function ensureRing(){const need=ringNeed();if(need>islR)setRing(need,false,!ready);}
+/* key order from the cloud differs, so compare with sorted keys */
+function stable(v){return JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,n)=>(o[n]=x[n],o),{}):x);}
+/* redraw after news from another device, without taking the field someone is typing in */
+function redraw(){if(!openId)return;const a=document.activeElement;if(!a||!panel.contains(a)||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.type==='checkbox')return renderPanel();
+  const hs=houses.get(openId),pg=hs&&hs.pages.find(p=>p.id===pageOpen);if(!pg)return;
+  for(const[q,v]of[['.pbody',pg.body],['.ptitle',pg.t]]){const f=panel.querySelector(q);if(f&&f.value!==v){const c=f===a?f.selectionStart:0;f.value=v;if(f===a)f.setSelectionRange(Math.min(c,v.length),Math.min(c,v.length));if(q==='.pbody')growTa(f);}}}
 function applyHouses(list){
-  const seen=new Set();
+  const seen=new Set();let changed=false;
   for(const raw of list){const d=norm(raw);seen.add(d.id);if(dirty.has(d.id))continue;const old=houses.get(d.id);
-    if(old){const reb=old.style!==d.style||old.accent!==d.accent||old.plot!==d.plot;Object.assign(old,d);if(reb)buildModel(old);}else{houses.set(d.id,d);buildModel(d);}}
-  for(const id of[...houses.keys()])if(!seen.has(id)&&!dirty.has(id)){houses.delete(id);dropModel(id);}
+    if(old&&stable(clean(old))===stable(clean(d)))continue;changed=true;
+    if(old){for(const k of['pages','links','snips'])d[k]=d[k].map(x=>{const o=old[k].find(y=>y.id===x.id);return o?Object.assign(o,x):x;});const reb=old.style!==d.style||old.accent!==d.accent||old.plot!==d.plot;Object.assign(old,d);if(reb)buildModel(old);}else{houses.set(d.id,d);buildModel(d);}}
+  for(const id of[...houses.keys()])if(!seen.has(id)&&!dirty.has(id)){houses.delete(id);dropModel(id);changed=true;}
   fixPlots();ensureRing();for(const hs of houses.values()){const m=models.get(hs.id),p=PLOTS[hs.plot];if(m&&p)m.g.position.set(p[0],.1,p[1]);}
-  syncTags();if(openId&&!panel.contains(document.activeElement))renderPanel();
+  syncTags();if(changed)redraw();
 }
 function startLocal(msg){
   store={mode:'local',db:null};const L=lsGet('island-ws-v1');
@@ -1707,26 +1723,230 @@ function loadSupa(){return new Promise((res,rej)=>{if(window.supabase)return res
   sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';sc.onload=()=>window.supabase?res(window.supabase):rej(new Error('lib'));sc.onerror=()=>rej(new Error('lib'));document.head.append(sc);});}
 async function getClient(cfg){const lib=await loadSupa();if(!sbClient||sbClient._u!==cfg.url){sbClient=lib.createClient(cfg.url,cfg.key,{auth:{persistSession:true,storageKey:'island-auth'}});sbClient._u=cfg.url;}return sbClient;}
 let refT;
-async function pullCloud(){const sb=store.sb;const{data,error}=await sb.from('houses').select('id,data');if(error)throw error;
-  applyHouses(data.map(r=>Object.assign({},r.data,{id:r.id})));
-  const st=await sb.from('settings').select('data').maybeSingle();if(!st.error&&st.data)applySettings(st.data.data||{});ensureCoins();
-  if(openId&&!panel.contains(document.activeElement))renderPanel();}
+/* ---------- offline safety ----------
+   cache = what the cloud had when we last saw it; pend = changes made here that the cloud does not have yet.
+   Each pending house keeps the cloud version it started from, so two devices can be merged instead of overwritten. */
+const LS_CACHE='island-cache-v1',LS_PEND='island-pend-v1';
+let cache=null,pend={uid:'',h:{},del:{},s:null},live=false,linking=false,keepT=0,relinkT=0;
+const pushed={};let pushN=0;                         /* order of finished uploads, so a slow download never undoes them */
+const normRow=d=>clean(norm(d));
+const keepCache=()=>{lsPut(LS_CACHE,cache);};
+const keepSoon=()=>{if(!keepT)keepT=setTimeout(()=>{keepT=0;keepPend();},200);};
+const own=new Set();                                  /* entries this tab wrote; other tabs keep theirs */
+function keepPend(){if(!cache)return;clearTimeout(keepT);keepT=0;
+  for(const id of dirty){const hs=houses.get(id);if(!hs||pend.del[id])continue;const c=cache.h[id],p=pend.h[id]||(pend.h[id]={base:c?c.d:null,rev:c?c.rev:null});p.d=clean(hs);own.add('h'+id);}
+  for(const id in pend.del)own.add('d'+id);
+  if(settingsDirty){const c=cache.s;pend.s=pend.s||{base:c?c.d:null,rev:c?c.rev:null};pend.s.d=settingsPayload();own.add('s');}
+  const o=lsGet(LS_PEND),m=o&&o.uid===cache.uid?{uid:o.uid,h:o.h||{},del:o.del||{},s:o.s||null}:{uid:cache.uid,h:{},del:{},s:null};
+  for(const k of own){const id=k.slice(1);if(k[0]==='h'){if(pend.h[id])m.h[id]=pend.h[id];else delete m.h[id];}else if(k[0]==='d'){if(pend.del[id]){m.del[id]=1;delete m.h[id];}else delete m.del[id];}else m.s=pend.s;}
+  if(!lsPut(LS_PEND,m)){setStatus('Chưa giữ được trên máy, bộ nhớ trình duyệt đầy');return false;}return true;}
+const pendCount=()=>Object.keys(pend.h).length+Object.keys(pend.del).length+(pend.s?1:0);
+const netErr=e=>navigator.onLine===false||/fetch|network|load failed|offline|lib/i.test(String(e&&e.message||e));
+function cloudFail(e){const kept=keepPend();if(kept!==false)setStatus(netErr(e)?'Mất mạng, chữ được giữ trên máy này':'Chưa gửi lên được, đang giữ trên máy này');}
+let chain=Promise.resolve();const queue=f=>{const r=chain.then(f);chain=r.catch(()=>{});return r;};
+const need=r=>{if(r.error)throw r.error;return r.data;};
+function needLive(){if(!live||!store.sb)throw new Error('offline');}
+const retryT={};
+function pushHouse(id){return queue(async()=>{
+  if(pend.del[id])return;const hs=houses.get(id);if(!hs){dirty.delete(id);return;}
+  dirty.add(id);if(keepPend()===false)return again(()=>pushHouse(id),'h'+id);
+  try{needLive();const sb=store.sb,P=pend.h[id];let body=P.d,rev=null;const stamp=()=>new Date().toISOString();
+    if(P.rev){const r=need(await sb.from('houses').update({data:body,updated_at:stamp()}).eq('id',id).eq('updated_at',P.rev).select('updated_at'));if(r&&r[0])rev=r[0].updated_at;}
+    if(!rev){const row=need(await sb.from('houses').select('data,updated_at').eq('id',id).maybeSingle());
+      if(!row)rev=need(await sb.from('houses').upsert({user_id:store.uid,id,data:body,updated_at:stamp()}).select('updated_at'))[0].updated_at;
+      else{const theirs=normRow(Object.assign({},row.data,{id}));
+        if(stable(theirs)===stable(body))rev=row.updated_at;
+        else{const typed=clean(houses.get(id)||hs);body=mergeHouse(P.base,theirs,typed,'bản từ máy khác');
+          const r=need(await sb.from('houses').update({data:body,updated_at:stamp()}).eq('id',id).eq('updated_at',row.updated_at).select('updated_at'));if(!r||!r[0])throw new Error('busy');rev=r[0].updated_at;
+          const cur=houses.get(id);if(cur){const next=stable(clean(cur))===stable(typed)?body:mergeHouse(typed,body,clean(cur),'bản từ máy khác');dirty.delete(id);applyHouses([...houses.values()].map(x=>x.id===id?next:clean(x)));dirty.add(id);}}}}
+    cache.h[id]={d:body,rev};pushed[id]=++pushN;keepCache();
+    const cur=houses.get(id);
+    if(cur&&stable(clean(cur))!==stable(body)){pend.h[id]={d:clean(cur),base:body,rev};keepPend();clearTimeout(timers[id]);timers[id]=setTimeout(()=>pushHouse(id),500);}
+    else{delete pend.h[id];own.add('h'+id);dirty.delete(id);keepPend();if(!dirty.size)okStatus();}
+  }catch(e){cloudFail(e);again(()=>pushHouse(id),'h'+id);}});}
+function again(f,k){clearTimeout(retryT[k]);retryT[k]=setTimeout(()=>{if(live)f();},4000);}
+function pushDel(id){return queue(async()=>{if(!pend.del[id])return;
+  try{needLive();need(await store.sb.from('houses').delete().eq('id',id));delete cache.h[id];pushed[id]=++pushN;keepCache();delete pend.del[id];own.add('d'+id);if(!houses.has(id))dirty.delete(id);keepPend();okStatus();}
+  catch(e){cloudFail(e);again(()=>pushDel(id),'d'+id);}});}
+function pushSettings(){return queue(async()=>{settingsDirty=true;if(keepPend()===false)return;
+  try{needLive();const sb=store.sb,P=pend.s;let body=P.d,rev=null;const stamp=()=>new Date().toISOString();
+    if(P.rev){const r=need(await sb.from('settings').update({data:body,updated_at:stamp()}).eq('user_id',store.uid).eq('updated_at',P.rev).select('updated_at'));if(r&&r[0])rev=r[0].updated_at;}
+    if(!rev){const row=need(await sb.from('settings').select('data,updated_at').maybeSingle());
+      if(row){const now=settingsPayload();body=mergeSettings(P.base,row.data||{},now);const r=need(await sb.from('settings').update({data:body,updated_at:stamp()}).eq('user_id',store.uid).eq('updated_at',row.updated_at).select('updated_at'));if(!r||!r[0])throw new Error('busy');rev=r[0].updated_at;
+        if(stable(settingsPayload())===stable(now)){settingsDirty=false;applySettings(body);body=settingsPayload();}}
+      else rev=need(await sb.from('settings').upsert({user_id:store.uid,data:body,updated_at:stamp()}).select('updated_at'))[0].updated_at;}
+    cache.s={d:body,rev};pushed['*s']=++pushN;keepCache();
+    if(stable(settingsPayload())!==stable(body)){pend.s={d:settingsPayload(),base:body,rev};settingsDirty=true;keepPend();clearTimeout(setT);setT=setTimeout(pushSettings,500);}
+    else{pend.s=null;settingsDirty=false;own.add('s');keepPend();}
+  }catch(e){cloudFail(e);again(pushSettings,'s');}});}
+/* three-way merge: base = where both started, a = cloud, b = this device. Nothing written on either side is dropped. */
+function mergeList(base,a,b,key,copy){const M=l=>new Map((l||[]).map(x=>[key(x),x])),B=M(base),A=M(a),C=M(b),out=[],same=(x,y)=>stable(x)===stable(y);
+  for(const k of new Set([...C.keys(),...A.keys()])){const o=B.get(k),x=A.get(k),y=C.get(k);
+    if(x&&y){if(same(x,y)||(o&&same(o,x)))out.push(y);else if(o&&same(o,y))out.push(x);else{out.push(y);if(copy){const c=copy(x,y);if(c)out.push(c);}}}
+    else if(x){if(!o||!same(o,x))out.push(x);}else if(!o||!same(o,y))out.push(y);}
+  return out;}
+function mergeHouse(base,a,b,label){const O=base||{},pick=k=>base&&stable(O[k])===stable(b[k])?a[k]:b[k],out=Object.assign({},b);
+  for(const k of['name','sub','style','accent','plot'])out[k]=pick(k);out.blocks=Object.assign({},a.blocks,b.blocks);if(base)for(const k in a.blocks)if((O.blocks||{})[k]===b.blocks[k])out.blocks[k]=a.blocks[k];
+  const text=x=>(x.t||'')+'\n'+x.body,id=x=>x.id;
+  const twin=(x,y)=>{if(text(x)===text(y))return null;const t=((x.t||'Không tiêu đề').slice(0,60)+' ('+label+')').slice(0,80);return[...a.pages,...a.snips,...b.pages,...b.snips].some(z=>z.t===t&&z.body===x.body)?null:Object.assign({},x,{id:uid(),t,pin:false});};
+  out.pages=mergeList(O.pages,a.pages,b.pages,id,twin);out.snips=mergeList(O.snips,a.snips,b.snips,id,twin);out.links=mergeList(O.links,a.links,b.links,id);
+  const nth=f=>l=>{const c={};return(l||[]).map(x=>{const k=f(x);c[k]=(c[k]||0)+1;return{k:k+'\u0000'+c[k],x};});},pl=(k,f)=>mergeList(nth(f)(O[k]),nth(f)(a[k]),nth(f)(b[k]),z=>z.k).map(z=>z.x);
+  out.todos=pl('todos',x=>x.t);out.cards=pl('cards',x=>x.f);
+  const live2=new Set([...out.pages,...out.snips,...out.links].map(id));out.bin=mergeList(O.bin,a.bin,b.bin,x=>x.k+(x.v&&(x.v.id||x.v.t||x.v.f))+x.at).filter(x=>!(x.v&&x.v.id&&live2.has(x.v.id)));
+  const ba=a.beach||{},bb=b.beach||{},bo=(base||{}).beach||{};if(ba.shells&&bb.shells){const add=k=>{const r={};for(const n of new Set([...Object.keys(ba[k]||{}),...Object.keys(bb[k]||{})]))r[n]=base?Math.max(0,(ba[k][n]||0)+(bb[k][n]||0)-((bo[k]||{})[n]||0)):Math.max(ba[k][n]||0,bb[k][n]||0);return r;};
+    out.beach=Object.assign({},bb,{shells:add('shells'),fish:add('fish'),bottles:mergeList(bo.bottles,ba.bottles,bb.bottles,id),album:mergeList(bo.album,ba.album,bb.album,x=>x.at),castle:base&&stable(bo.castle)===stable(bb.castle)?ba.castle:bb.castle});}
+  return normRow(out);}
+function mergeSettings(base,a,b){const O=base||{},n=(x,y,z)=>base?Math.max(0,(+x||0)+(+y||0)-(+z||0)):Math.max(+x||0,+y||0),out=Object.assign({},a,b);
+  out.log={};for(const d of new Set([...Object.keys(a.log||{}),...Object.keys(b.log||{})])){const x=(a.log||{})[d]||{},y=(b.log||{})[d]||{},z=(O.log||{})[d]||{};out.log[d]={};for(const h2 of new Set([...Object.keys(x),...Object.keys(y)]))out.log[d][h2]=n(x[h2],y[h2],z[h2]);}
+  out.total=n(a.total,b.total,O.total);out.coins=n(a.coins,b.coins,O.coins);out.items=mergeList(O.items,a.items,b.items,x=>x.id);
+  for(const k of['ring','noff'])if(base&&stable(O[k])===stable(b[k])&&a[k]!==undefined)out[k]=a[k];return out;}
+async function pullCloud(){const sb=store.sb,from=pushN;
+  const data=need(await sb.from('houses').select('id,data,updated_at')),st=need(await sb.from('settings').select('data,updated_at').maybeSingle());
+  const newer=id=>(pushed[id]||0)>from,list=[],got=new Set();
+  for(const r of data){got.add(r.id);if(newer(r.id)){const c=houses.get(r.id);if(c)list.push(clean(c));continue;}
+    const d=normRow(Object.assign({},r.data,{id:r.id}));list.push(d);if(!pend.del[r.id])cache.h[r.id]={d,rev:r.updated_at};}
+  for(const hs of houses.values())if(!got.has(hs.id)&&newer(hs.id))list.push(clean(hs));
+  for(const id of Object.keys(cache.h))if(!got.has(id)&&!newer(id))delete cache.h[id];
+  applyHouses(list);
+  if(st&&!((pushed['*s']||0)>from)){if(!settingsDirty){applySettings(st.data||{});}cache.s={d:st.data||{},rev:st.updated_at};}
+  ensureCoins();keepCache();}
 async function connectCloud(sb,user){
-  const before=[...houses.values()].map(clean),beforeLog=settings.log;
+  const resume=!!cache&&cache.uid===user.id;
+  if(!resume){const before=[...houses.values()].map(clean),had=need(await sb.from('houses').select('id'));
+    if(!had.length){const list=before.length?before:DEFAULTS.map(normRow);need(await sb.from('houses').upsert(list.map(d=>({user_id:user.id,id:d.id,data:d}))));need(await sb.from('settings').upsert({user_id:user.id,data:settingsPayload()}));}
+    for(const id in timers)clearTimeout(timers[id]);clearTimeout(setT);dirty.clear();settingsDirty=false;own.clear();
+    cache={uid:user.id,url:sb._u,email:user.email||'',h:{},s:null};pend={uid:user.id,h:{},del:{},s:null};}
   store={mode:'supa',sb,uid:user.id,email:user.email||''};
-  const{data,error}=await sb.from('houses').select('id');if(error)throw error;
-  if(!data.length){const list=(before.length?before:DEFAULTS.map(norm).map(clean));
-    const up=await sb.from('houses').upsert(list.map(d=>({user_id:user.id,id:d.id,data:d})));if(up.error)throw up.error;
-    await sb.from('settings').upsert({user_id:user.id,data:settingsPayload()});}
-  await pullCloud();setLoaded();okStatus();
-  sb.channel('island-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'houses',filter:'user_id=eq.'+user.id},()=>{clearTimeout(refT);refT=setTimeout(()=>pullCloud().catch(()=>{}),400);})
-    .on('postgres_changes',{event:'*',schema:'public',table:'settings',filter:'user_id=eq.'+user.id},()=>{clearTimeout(refT);refT=setTimeout(()=>pullCloud().catch(()=>{}),400);}).subscribe();
-  $('#cloudbtn').textContent='Đã đồng bộ';
+  await pullCloud();live=true;setLoaded();okStatus();$('#cloudbtn').textContent='Đã đồng bộ';flushPend();
+  try{sb.removeAllChannels&&sb.removeAllChannels();}catch(e){}
+  const news=()=>{clearTimeout(refT);refT=setTimeout(()=>pullCloud().catch(()=>{}),400);};
+  sb.channel('island-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'houses',filter:'user_id=eq.'+user.id},news)
+    .on('postgres_changes',{event:'*',schema:'public',table:'settings',filter:'user_id=eq.'+user.id},news).subscribe();
 }
+function flushPend(){for(const id of Object.keys(pend.del))pushDel(id);for(const id of new Set([...dirty,...Object.keys(pend.h)]))if(!pend.del[id])pushHouse(id);if(settingsDirty||pend.s)pushSettings();}
+/* open from the copy on this device first, then reach the cloud */
+function startCached(){store={mode:'supa',sb:null,uid:cache.uid,email:cache.email||''};
+  const o=lsGet(LS_PEND);pend=o&&o.uid===cache.uid?{uid:o.uid,h:o.h||{},del:o.del||{},s:o.s||null}:{uid:cache.uid,h:{},del:{},s:null};
+  const all=Object.assign({},...Object.entries(cache.h).map(([id,c])=>({[id]:c.d})),...Object.entries(pend.h).map(([id,p])=>({[id]:p.d})));for(const id in pend.del)delete all[id];
+  applySettings(pend.s?pend.s.d:cache.s&&cache.s.d);applyHouses(Object.values(all));ensureCoins();
+  for(const id in pend.h){dirty.add(id);own.add('h'+id);}for(const id in pend.del){dirty.add(id);own.add('d'+id);}if(pend.s){settingsDirty=true;own.add('s');}
+  setLoaded();}
+async function relink(){if(linking||live)return;linking=true;clearTimeout(relinkT);
+  try{const sb=await getClient(cloudCfg()),{data,error}=await sb.auth.getSession();
+    if(data&&data.session&&data.session.user.id===cache.uid)await connectCloud(sb,data.session.user);
+    else if(error&&netErr(error))throw error;
+    else{$('#cloudbtn').textContent='Đăng nhập để đồng bộ';setStatus('Chưa đăng nhập, chữ được giữ trên máy này');}}
+  catch(e){live=false;cloudFail(e);$('#cloudbtn').textContent='Đang mất mạng';relinkT=setTimeout(relink,12000);}
+  linking=false;}
+function wakeCloud(){if(!live)relink();else{clearTimeout(refT);refT=setTimeout(()=>pullCloud().then(flushPend).catch(()=>{}),300);}}
+addEventListener('online',()=>{if(store.mode==='supa')wakeCloud();});
+addEventListener('offline',()=>{if(store.mode==='supa')cloudFail(new Error('offline'));});
+/* ---------- backup to a file ---------- */
+function backupData(){return{app:'bloomwork',v:1,at:new Date().toISOString(),houses:[...houses.values()].map(clean),settings:settingsPayload()};}
+async function backupSave(){const f=new File([JSON.stringify(backupData())],'bloomwork-'+todayKey()+'.json',{type:'application/json'});
+  if(/iP(hone|ad|od)/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});}catch(e){if(e.name==='AbortError')return false;throw e;}}
+  else{const a=h('a',{href:URL.createObjectURL(f),download:f.name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);}
+  lsSet('island-backup-at',Date.now());return true;}
+function putAll(list){const ids=new Set(list.map(d=>d.id));for(const id of[...houses.keys()])if(!ids.has(id))removeHouse(id);
+  for(const id of ids){delete pend.del[id];own.add('d'+id);dirty.delete(id);}
+  applyHouses(list);for(const id of ids)save(id,0);if(openId){if(houses.has(openId))renderPanel();else closePanel();}}
+function restore(B,mode){const prev=backupData();if(!lsPut('island-before-restore',prev))throw new Error('full');
+  if(mode==='add')putAll([...houses.values()].map(hs=>{const m=B.houses.find(d=>d.id===hs.id);return m?mergeHouse(null,m,clean(hs),'bản sao lưu'):clean(hs);}).concat(B.houses.filter(d=>!houses.has(d.id))));
+  else{putAll(B.houses);if(B.settings){settingsDirty=false;applySettings(B.settings);saveSettings();}}}
+function undoRestore(){const P=lsGet('island-before-restore');if(!P)return;putAll(P.houses.map(normRow));settingsDirty=false;applySettings(P.settings);saveSettings();try{localStorage.removeItem('island-before-restore');}catch(e){}}
+const tellSize=l=>{const n=k=>l.reduce((a,d)=>a+d[k].length,0);return[[l.length,'nhà'],[n('pages'),'trang note'],[n('cards'),'thẻ'],[n('links'),'link'],[n('todos'),'việc']].filter(x=>x[0]).map(x=>x.join(' ')).join(', ');};
+function openBackup(){const at=lsGet('island-backup-at'),msg=h('p',{class:'msg','aria-live':'polite'}),file=h('input',{type:'file',accept:'.json,application/json',hidden:true,'aria-label':'File sao lưu'}),slot=h('div');
+  const say=(t,ok)=>{msg.className='msg'+(ok?' ok':'');msg.textContent=t;};
+  const last=h('p',{class:'sub',style:'margin:-6px 0 12px',text:'Trên đảo đang có '+tellSize([...houses.values()].map(clean))+'.'+(at?' Lần tải gần nhất: '+new Date(at).toLocaleDateString('vi-VN')+'.':'')});
+  const undo=h('button',{class:'linkbtn',onclick:()=>{undoRestore();undo.hidden=true;slot.replaceChildren();say('Đảo đã về như trước lần nạp',true);}},'Quay về trước lần nạp gần nhất');undo.hidden=!lsGet('island-before-restore');
+  file.onchange=async()=>{const f=file.files[0];file.value='';if(!f)return;slot.replaceChildren();say('');let B;
+    try{const o=JSON.parse(await f.text());if(o.app!=='bloomwork'||!Array.isArray(o.houses)||!o.houses.length||o.houses.some(d=>!d||typeof d!=='object'||!d.id))throw 0;B={at:o.at,settings:o.settings&&typeof o.settings==='object'?o.settings:null,houses:o.houses.map(normRow)};}
+    catch(e){say('File này không phải bản sao lưu của Bloomwork.');return;}
+    const run=(m,t)=>{try{restore(B,m);slot.replaceChildren();undo.hidden=false;say(t,true);}catch(e){say('Chưa nạp được vì bộ nhớ trình duyệt đầy. Đảo vẫn như cũ.');}};
+    slot.replaceChildren(h('div',{class:'bkbox'},h('strong',{text:'Bản sao lưu ngày '+(B.at?new Date(B.at).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'}):'không rõ')}),h('span',{text:tellSize(B.houses)}),
+      h('button',{class:'btn',onclick:()=>run('add','Đã thêm những gì đang thiếu')},'Thêm những gì đang thiếu'),h('small',{text:'Giữ mọi thứ đang có. Trang nào khác nhau thì có cả hai bản.'}),
+      h('button',{class:'btn ghost',onclick:()=>run('all','Đảo đã giống hệt bản sao lưu')},'Thay cả đảo bằng bản này'),h('small',{text:'Những gì viết sau bản sao lưu sẽ biến mất, nhưng còn quay lại được một lần.'})));};
+  dlg.replaceChildren(h('h2',{},'Sao lưu đảo'),last,h('div',{class:'row2',style:'flex-wrap:wrap'},h('button',{class:'btn',onclick:async()=>{try{if(await backupSave())say('Đã tạo file sao lưu. Bạn cất file ở nơi an toàn nhé.',true);}catch(e){say('Trình duyệt này chưa cho tải file.');}}},'Tải file về máy'),h('button',{class:'btn ghost',onclick:()=>file.click()},'Nạp lại từ file'),file),
+    msg,slot,undo,h('div',{class:'foot'},h('div',{class:'r'},h('button',{class:'btn ghost',onclick:closeModal},'Đóng'))));modal.classList.add('open');}
+$('#backbtn').onclick=openBackup;
+/* ---------- user guide: keep in step with the features ---------- */
+const GUIDE=[
+['Bắt đầu nhanh',`- **Mở nhà:** bấm vào một ngôi nhà hoặc tên của nó. Mỗi nhà là một góc làm việc riêng.
+- **Viết:** trong nhà, bấm **+ Trang mới** để ghi chú, hoặc gõ vào **Việc cần làm** rồi nhấn Enter.
+- **Đóng nhà:** bấm dấu × ở góc, bấm ra ngoài hoặc nhấn Esc.
+- **Lưu:** app tự lưu, không cần bấm gì. Thỉnh thoảng bấm **Sao lưu** để giữ một bản trên máy.`],
+['Đảo và nhà',`- **Xoay và phóng to:** kéo để xoay, cuộn hoặc chụm hai ngón để phóng to.
+- **Xây nhà:** bấm dấu **+** trên ô đất trống, đặt tên, chọn kiểu nhà và màu mái.
+- **Sửa nhà:** mở nhà, bấm **Sửa nhà** để đổi tên, kiểu, vị trí, hoặc bật tắt từng khối bên trong.
+- **Phá nhà:** nằm trong **Sửa nhà**. Mọi thứ trong nhà sẽ mất hẳn, nên hãy sao lưu trước.
+- **Mở rộng đảo:** chọn cỡ Nhỏ, Vừa hoặc Lớn để có thêm ô đất. Muốn thu nhỏ thì vòng ngoài phải không còn nhà.
+- **Số trên tên nhà:** là số việc chưa xong cộng với số thẻ đang cần ôn.
+- **Bầu trời và mùa:** chọn ở góc trên bên phải, hoặc để tự đổi theo giờ và theo lịch.`],
+['Trang ghi chú',`- **Sửa và Xem:** nút ở đầu trang đổi qua lại. Ở chế độ Xem, chữ hiện đẹp và bấm được ô tích.
+- **Định dạng:** \`# \` là tiêu đề lớn, \`## \` là tiêu đề nhỏ, \`- \` là gạch đầu dòng, \`**chữ**\` là in đậm, \`*chữ*\` là in nghiêng.
+- **Phóng to:** bấm nút mũi tên để note rộng cả bảng, bấm lại hoặc nhấn Esc để về như cũ.
+- **Ghim:** trang đã ghim luôn nằm trên đầu.
+- **Màu:** bấm một chấm màu để tô trang.
+- **Chuyển:** chọn nhà khác để dời trang sang đó.
+- **Cài đặt note:** nút thanh trượt cạnh chữ Trang ghi chú, dùng để ẩn hoặc hiện từng chức năng.`],
+['Checklist trong note',`- **Tạo ô:** bấm **+ Checklist**, hoặc gõ \`[ ] việc\` khi đang sửa. \`[x] việc\` là đã xong.
+- **Thêm ô nhanh:** nhấn Enter ở cuối dòng là có ô mới, Enter ở ô trống là kết thúc danh sách.
+- **Tích:** chuyển sang **Xem** rồi bấm vào ô.
+- **Thuyền giấy:** chạy theo số việc đã xong, tích hết thì thuyền cập đảo.`],
+['Việc cần làm',`- **Thêm:** gõ việc rồi nhấn Enter.
+- **Xong:** tích vào ô, mỗi việc xong được 3 xu.
+- **Dọn:** bấm **Cất việc đã xong vào kho cũ** để danh sách gọn lại.`],
+['Flashcard',`- **Thêm thẻ:** điền mặt trước, cách đọc và nghĩa, rồi bấm +.
+- **Thêm nhiều thẻ:** mở **Thêm nhiều thẻ một lúc**, mỗi dòng một thẻ theo mẫu \`最近 | さいきん | gần đây\`.
+- **Ôn:** bấm **Ôn ngay**, lật thẻ, rồi chọn Quên, Khó, Nhớ hoặc Dễ. App tự tính ngày ôn lại, càng nhớ lâu thì càng lâu mới hỏi lại.
+- **Nghe:** bấm **Nghe** để máy đọc mặt trước.
+- **Chưa thấy khối này?** Mở **Sửa nhà** và bật Flashcard.`],
+['Đoạn trích và Link',`- **Đoạn trích:** cất câu hay, mẫu email hay đoạn code, cần thì bấm **Chép**.
+- **Link:** điền tên và địa chỉ rồi bấm +. Bấm vào tên để mở.
+- **Sửa, ghim, chuyển nhà:** có sẵn trên từng mục.`],
+['Âm thanh và thư giãn',`- **Bật âm:** có lofi, mưa, lửa trại, gió, sóng và mèo gừ gừ, bật nhiều âm cùng lúc được. Thanh kéo chỉnh to nhỏ từng âm.
+- **Thở 1 phút:** làm theo quả bóng để hít vào, giữ và thở ra.
+- **Ngắm đảo:** đảo chuyển sang đêm và quay chậm, bật được mưa và lofi. Bấm **Thoát** hoặc nhấn Esc để về.
+- Khối này bật sẵn ở kiểu Nhà mèo, nhà khác bật trong **Sửa nhà**.`],
+['Bãi biển nhỏ',`- **Nhặt vỏ sò:** đợi sóng đánh dạt đồ lên bờ rồi bấm để nhặt.
+- **Thả chai thư:** viết cho chính mình, chai dạt về sau 1, 3 hoặc 7 ngày.
+- **Câu cá:** bấm **Thả cần**, thấy dấu chấm than thì **Kéo cần** thật nhanh.
+- **Lâu đài cát:** đắp tầng, thêm tháp, cắm cờ rồi chụp lại vào album.
+- Bãi biển cho tối đa 20 xu mỗi ngày.`],
+['Pomodoro, xu và trang trí',`- **Bấm giờ:** bấm đồng hồ ở góc dưới, chọn nhà và độ dài phiên. 25·5 là làm 25 phút, nghỉ 5 phút.
+- **Bấm giờ ở đây:** nút trong nhà, tính giờ thẳng cho nhà đó.
+- **Đảo lên cấp:** phút tập trung cộng dồn sẽ mở thêm đồ cho đảo, từ luống hoa, đèn đường tới cầu vồng.
+- **Xu:** 1 xu mỗi phút tập trung, 1 xu mỗi thẻ ôn, 3 xu mỗi việc xong. Bấm vào số xu để mở cửa hàng.
+- **Trang trí:** bấm **Trang trí**, chọn một món rồi kéo để dời, có nút xoay và cất vào kho.`],
+['Tìm và phím tắt',`- **Tìm trong đảo:** bấm **Tìm** hoặc nhấn phím \`/\`, tìm được việc, note, đoạn trích, link và thẻ ở mọi nhà.
+- **Esc:** thu nhỏ note, đóng bảng hoặc thoát chế độ ngắm đảo.
+- **Enter:** thêm việc, thêm thẻ, hoặc ra ô tích mới trong note.`],
+['Lấy lại đồ đã xoá',`- **Kho cũ và thùng rác:** nằm cuối mỗi nhà, bấm **Khôi phục** để lấy lại.
+- Đồ đã xoá giữ 30 ngày, đồ đã cất thì giữ mãi.
+- Nhà đã phá không vào thùng rác, chỉ lấy lại được từ file sao lưu.`],
+['Sao lưu',`- **Tải file về máy:** bấm **Sao lưu**, một file chứa cả đảo sẽ được tải về.
+- **Nạp lại:** chọn file, rồi chọn thêm những gì đang thiếu hoặc thay cả đảo.
+- **Đổi ý:** bấm **Quay về trước lần nạp gần nhất**.
+- Nếu chưa bật đồng bộ, xoá dữ liệu trình duyệt là mất đảo, nên hãy sao lưu đều.`],
+['Dùng trên nhiều máy',`- **Đồng bộ:** bấm **Đồng bộ** và làm theo các bước để nối kho Supabase miễn phí của bạn, rồi đăng nhập cùng tài khoản trên từng máy.
+- **Mất mạng:** cứ viết tiếp, chữ được giữ trên máy và tự gửi lên khi có mạng lại.
+- **Hai máy sửa cùng một trang:** app giữ cả hai, bản kia có thêm chữ "bản từ máy khác".
+- **Đăng xuất:** bấm **Đã đồng bộ** rồi chọn Đăng xuất.`],
+['Cài lên máy như một app',`- **iPhone, iPad:** mở bằng Safari, bấm **Chia sẻ** rồi **Thêm vào MH chính**.
+- **Android:** mở bằng Chrome, bấm menu ba chấm rồi **Cài đặt ứng dụng**.
+- **Máy tính:** dùng Chrome hoặc Edge, bấm biểu tượng cài đặt ở cuối thanh địa chỉ.
+- Mở app khi có mạng là app tự cập nhật bản mới.`]];
+function openGuide(){const plain=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+  const q=h('input',{type:'search',class:'sinput',placeholder:'Bạn muốn làm gì? Ví dụ: ghim, xu, mất mạng','aria-label':'Tìm trong hướng dẫn'}),none=h('p',{class:'empty',text:'Chưa có mục nào khớp, thử từ khác nhé.'});none.hidden=true;
+  const items=GUIDE.map(([t,b],i)=>{const box=h('div',{class:'gd'});box.innerHTML=md(b);const d=h('details',{open:i===0},h('summary',{},t),box);d.hay=plain(t+' '+b);return d;});
+  q.oninput=()=>{const w=plain(q.value.trim()).split(/\s+/).filter(Boolean);let n=0;items.forEach((d,i)=>{const on=w.every(x=>d.hay.includes(x));d.hidden=!on;d.open=w.length?on&&++n<=2:i===0;});none.hidden=!w.length||n>0;};
+  dlg.replaceChildren(h('h2',{},'Hướng dẫn Bloomwork'),q,h('div',{class:'guide'},...items),none,h('div',{class:'foot'},h('div',{class:'r'},h('button',{class:'btn',onclick:closeModal},'Đóng'))));
+  modal.classList.add('open');dlg.scrollTop=0;if(matchMedia('(hover:hover)').matches)q.focus();}
+$('#guidebtn').onclick=openGuide;
 function openCloud(){
   const cfg=cloudCfg()||{url:'',key:''};
-  if(store.mode==='supa'){dlg.replaceChildren(h('h2',{},'Đồng bộ đám mây'),h('p',{class:'sub',text:'Đảo đang lưu vào kho Supabase của bạn'+(store.email?' với tài khoản '+store.email:'')+'. Mở trên máy nào đăng nhập cùng tài khoản cũng thấy cùng một đảo.'}),
-      h('div',{class:'foot'},h('div',{class:'r'},h('button',{class:'btn ghost',onclick:async()=>{try{await store.sb.auth.signOut();}catch(e){}location.reload();}},'Đăng xuất'),h('button',{class:'btn',onclick:closeModal},'Xong'))));
+  if(store.mode==='supa'&&(live||/mất mạng/.test($('#cloudbtn').textContent))){const wait=h('p',{class:'msg','aria-live':'polite'});let sure=false;dlg.replaceChildren(h('h2',{},'Đồng bộ đám mây'),h('p',{class:'sub',text:'Đảo đang lưu vào kho Supabase của bạn'+(store.email?' với tài khoản '+store.email:'')+'. Mở trên máy nào đăng nhập cùng tài khoản cũng thấy cùng một đảo.'}),live?'':h('p',{class:'sub',text:'Máy đang mất mạng. Bạn cứ viết, chữ được giữ trên máy này và tự gửi lên khi có mạng.'}),wait,
+      h('div',{class:'foot'},h('div',{class:'r'},h('button',{class:'btn ghost',onclick:async()=>{if(live)flushPend();await chain;if(pendCount()&&!sure){sure=true;wait.textContent='Còn thay đổi chưa gửi lên đám mây, đăng xuất bây giờ sẽ mất phần đó. Bấm Đăng xuất lần nữa nếu bạn vẫn muốn.';return;}try{await store.sb.auth.signOut();}catch(e){}ready=false;try{for(const k of[LS_CACHE,LS_PEND,'island-auth'])localStorage.removeItem(k);}catch(e){}location.reload();}},'Đăng xuất'),h('button',{class:'btn',onclick:closeModal},'Xong'))));
     modal.classList.add('open');return;}
   const url=h('input',{value:cfg.url||'',placeholder:'https://xxxx.supabase.co','aria-label':'Project URL',inputmode:'url'}),key=h('input',{value:cfg.key||'',placeholder:'eyJhbGciOi…','aria-label':'anon public key'});
   const email=h('input',{type:'email',autocomplete:'email','aria-label':'Email'}),pw=h('input',{type:'password',autocomplete:'current-password','aria-label':'Mật khẩu',minlength:6});
@@ -1758,7 +1978,9 @@ $('#cloudbtn').onclick=openCloud;$('#searchbtn').onclick=()=>openSearch();
 async function initStore(){
   let db=null;
   try{if(window.claude&&typeof claude.use==='function')db=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),15000))]);}catch(e){db=null;}
-  if(!db){startLocal();$('#cloudbtn').hidden=false;const cfg=cloudCfg();
+  if(!db){$('#cloudbtn').hidden=$('#backbtn').hidden=false;const cfg=cloudCfg();cache=lsGet(LS_CACHE);if(!(cfg&&cache&&cache.uid&&cache.h&&cache.url===cfg.url))cache=null;
+    if(cache){startCached();$('#cloudbtn').textContent='Đang đồng bộ';relink();return;}
+    startLocal();
     if(cfg){try{const sb=await getClient(cfg);const{data}=await sb.auth.getSession();if(data&&data.session){setStatus('Đang đồng bộ…');await connectCloud(sb,data.session.user);}else $('#cloudbtn').textContent='Đăng nhập để đồng bộ';}
       catch(e){okStatus();toast('Chưa kết nối được đám mây, tạm lưu trên trình duyệt này');}}
     return;}
