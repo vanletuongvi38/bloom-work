@@ -60,7 +60,7 @@ body[data-ui=dark] .plus{color:var(--peach);border-color:var(--peach)}
 .cloudbtn{margin-top:6px;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 12px;min-height:32px;font-weight:700;font-size:13px;color:var(--ink)}
 .brow{display:flex;gap:6px;flex-wrap:wrap}
 .cloudbtn[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:transparent}
-body.watch .bar,body.watch #pomo,body.watch .hint,body.watch #tags,body.watch #decobar{opacity:0!important;visibility:hidden;pointer-events:none!important;transition:opacity .6s,visibility .6s}
+body.watch .bar,body.watch #pomo,body.watch .hint,body.watch #tags,body.watch #decobar,body.watch #cal{opacity:0!important;visibility:hidden;pointer-events:none!important;transition:opacity .6s,visibility .6s}
 #watchbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:none;gap:6px;align-items:center;background:var(--card);border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 10px 30px rgba(0,25,73,.3);z-index:4;transition:opacity .8s;max-width:calc(100vw - 24px)}
 body.watch #watchbar{display:flex}#watchbar.idle{opacity:.15}#watchbar>span{font-weight:700;font-size:14px;margin-right:4px;white-space:nowrap}#watchbar .cloudbtn{margin:0;min-height:40px;padding:4px 14px}
 .sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 10px}.sizes button{border:2px solid var(--line);background:var(--soft);border-radius:14px;padding:10px 6px;min-height:64px;font-weight:700;font-size:15px;display:grid;gap:2px}.sizes button small{font-weight:600;font-size:12px;color:var(--mute)}
@@ -70,7 +70,7 @@ body.watch #watchbar{display:flex}#watchbar.idle{opacity:.15}#watchbar>span{font
 #season{border:0;background:none;color:var(--mute);font-weight:700;font-size:14px;min-height:36px;border-radius:999px;padding:0 8px;cursor:pointer}
 #decobar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--card);border-radius:22px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,25,73,.25);display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 24px);z-index:4}
 #decobar[hidden]{display:none}#decobar span:first-child{font-weight:700;font-size:14px}#decobar .r{display:flex;gap:6px;flex-wrap:wrap}
-body.decor #gl{cursor:grab}body.decor #pomo,body.decor .hint{display:none}
+body.decor #gl{cursor:grab}body.decor #pomo,body.decor .hint,body.decor #cal{display:none}
 .shopgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:4px}
 .shopgrid button{border:2px solid var(--line);background:var(--soft);border-radius:14px;padding:8px 6px;min-height:52px;display:grid;gap:2px;text-align:center;font-weight:700;font-size:14px}
 .shopgrid button small{font-weight:700;font-size:12px;color:#b7862b}.shopgrid button[aria-pressed=true]{border-color:transparent;background:var(--btn);color:var(--btnink)}.shopgrid button[aria-pressed=true] small{color:inherit}
@@ -126,7 +126,7 @@ body.decor #gl{cursor:grab}body.decor #pomo,body.decor .hint{display:none}
 .modes button{border:0;background:none;border-radius:999px;padding:6px 12px;min-height:36px;font-weight:700;font-size:14px;color:var(--ink)}
 .modes #season{color:var(--ink)}
 .modes button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
-.hint{position:fixed;right:16px;bottom:14px;font-size:13px;color:var(--mute);background:var(--soft);padding:4px 12px;border-radius:999px;pointer-events:none}
+.hint{position:fixed;right:98px;bottom:14px;font-size:13px;color:var(--mute);background:var(--soft);padding:4px 12px;border-radius:999px;pointer-events:none}
 @media(max-width:600px){.brand:not(.warn) p{display:none}.cloudbtn{margin-top:0}.modes button{padding:6px 9px;font-size:13px}.hint{display:none}}
 </style>
 <header class="bar">
@@ -175,6 +175,59 @@ body.decor #gl{cursor:grab}body.decor #pomo,body.decor .hint{display:none}
   </div>
   <p id="ptoday">Hôm nay: 0 phút</p>
   <div id="plevel"><span id="plevT">Đảo cấp 0</span><div class="bar"><i id="plevB"></i></div><button id="plevP" type="button">Xem trước đảo khi đủ cấp</button></div>
+</section>
+
+<style>
+/* calendar on the island: a glass tile that opens into a month */
+#cal{position:fixed;right:14px;bottom:14px;width:318px;display:grid;gap:10px;justify-items:end;pointer-events:none;--cell:clamp(28px,calc((100vh - 330px)/6),39px)}
+#cal>*{pointer-events:auto}#cal [hidden]{display:none!important}
+.caltile,.calbox,.calrem{background:var(--glass);border:1px solid var(--rim);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);box-shadow:0 6px 22px rgba(0,25,73,.1);color:var(--ink)}
+body[data-ui=dark] #cal{--glass:rgba(0,25,73,.52);--glass2:rgba(255,255,255,.1)}
+.caltile{width:74px;height:74px;border-radius:22px;padding:5px 0 4px;display:grid;justify-items:center;align-content:center;line-height:1.1}
+.caltile small{font-size:12px;font-weight:700}.caltile b{font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.caltile .mk{height:13px;margin-top:3px}
+.mk{display:flex;gap:0;justify-content:center;align-items:center}.mk svg,.calrem svg{width:12.5px;height:12.5px;flex:none;display:block}
+.calbox{width:100%;border-radius:24px;padding:8px 12px 12px;max-height:calc(100vh - 28px);overflow:auto;animation:calin .28s cubic-bezier(.2,.8,.2,1)}@keyframes calin{from{opacity:0;transform:translateY(12px) scale(.97)}}
+.calhead{display:flex;align-items:center;gap:2px}.calhead h2{margin:0;padding-left:6px;font-size:16px;font-weight:700;flex:1;white-space:nowrap}
+.calhead button{border:0;background:none;color:inherit;width:33px;height:40px;border-radius:12px;display:grid;place-items:center;padding:0;flex:none}.calhead button:hover{background:var(--glass2)}
+.calhead #calnow{width:auto;padding:0 6px;white-space:nowrap;font-size:13px;font-weight:700}
+.calwk,.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.calwk span{text-align:center;font-size:12px;font-weight:700;opacity:.8;padding:2px 0 4px}
+.calgrid{gap:2px}
+.calgrid button{border:0;background:none;color:inherit;height:var(--cell);border-radius:12px;padding:0;position:relative;font-weight:600;font-size:14px;line-height:1;display:grid;grid-template-rows:17px 13px;align-content:center;justify-items:center;align-items:center;font-variant-numeric:tabular-nums}
+.calgrid button:hover{background:var(--glass2)}.calgrid .out{opacity:.45}
+.calgrid .has{background:var(--glass2)}
+.calgrid .now{font-weight:700;box-shadow:inset 0 0 0 2px var(--rose)}
+.calgrid .sel{background:var(--btn);color:var(--btnink);opacity:1}
+.calgrid .nt::after{content:"";position:absolute;right:5px;top:5px;width:5px;height:5px;border-radius:50%;background:currentColor}
+.calgrid .pop .mk svg:last-child{animation:stamp .34s cubic-bezier(.3,1.7,.5,1)}@keyframes stamp{from{transform:scale(2.4) rotate(-18deg);opacity:0}}
+.calst{display:flex;gap:4px;justify-content:space-between;margin-top:8px}
+.calst button{flex:1;height:42px;border-radius:14px;border:2px solid transparent;background:var(--glass2);display:grid;place-items:center;padding:0}.calst svg{width:22px;height:22px;display:block}
+.calst button[aria-checked=true]{border-color:var(--ink)}
+.calday{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;margin-top:10px;font-size:14px;font-weight:700}
+.calday label{padding-left:4px;min-height:32px;display:flex;align-items:center}
+.calday select{border:0;background:var(--glass2);border-radius:999px;padding:3px 8px;min-height:32px;font-size:13px;font-weight:700;color:inherit}.calday option{color:#22305e;background:#fff}
+.calday input{grid-column:1/-1;width:100%;border:1px solid var(--rim);background:var(--glass2);border-radius:12px;padding:8px 12px;font-size:16px;min-height:42px}.calday input::placeholder{color:inherit;opacity:.72}
+.calday small{grid-column:1/-1;padding-left:4px;font-size:13px;font-weight:600}
+.calrem{width:min(300px,100%);border-radius:22px;padding:10px 10px 10px 14px;animation:calin .4s .1s backwards cubic-bezier(.2,.8,.2,1)}
+.calrem .rl{list-style:none;margin:0;padding:0}
+.calrem .rl button{border:0;background:none;color:inherit;width:100%;text-align:left;padding:4px 0;min-height:44px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 9px;align-items:center}
+.calrem .mk{flex-direction:column;gap:2px}.calrem .mk svg{width:18px;height:18px}.calrem strong{font-size:15px;line-height:1.3;overflow-wrap:anywhere}.calrem small{display:block;font-size:13px;font-weight:600}
+.calrem .cloudbtn{margin:4px 0 0 auto;display:block;background:var(--glass2);border-color:var(--rim);min-height:36px;padding:4px 14px}
+body.calopen .hint{right:346px}@media(max-width:900px){.hint{display:none}}
+@media(max-height:800px) and (min-width:761px){body.calopen #calrem{position:absolute;right:calc(100% + 10px);bottom:0;width:300px}body.calopen .hint{display:none}}
+@media(max-width:760px){body.calopen #calrem{display:none}}
+@media(max-width:600px){#cal{left:14px;width:auto;--cell:clamp(29px,calc((100vh - 433px)/6),42px)}.calgrid button{font-size:15px}body.sheet #cal{display:none}}
+</style>
+<section id="cal" aria-label="Lịch">
+  <div class="calrem" id="calrem" role="status" hidden></div>
+  <button class="caltile" id="caltile" type="button" aria-expanded="false" aria-controls="calbox"></button>
+  <div class="calbox" id="calbox" hidden>
+    <div class="calhead"><h2 id="calt" aria-live="polite"></h2><button type="button" id="calnow">Hôm nay</button><button type="button" id="calprev" aria-label="Tháng trước"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="calnext" aria-label="Tháng sau"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" id="calfold" aria-label="Thu gọn lịch" title="Thu gọn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    <div class="calwk" aria-hidden="true"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+    <div class="calgrid" id="calgrid" role="group" aria-label="Các ngày trong tháng"></div>
+    <div class="calst" id="calst" role="radiogroup" aria-label="Chọn dấu"></div>
+    <div class="calday" id="calday"><label for="calnote" id="calname"></label><select id="callead" aria-label="Nhắc trước"></select><input id="calnote" maxlength="120" autocomplete="off" placeholder="Ghi một dòng cho ngày này"><small id="calwhen"></small></div>
+  </div>
 </section>
 
 <style>
@@ -331,6 +384,28 @@ const tagsOf=t=>Array.isArray(t)?t.map(x=>String(x).toLowerCase().slice(0,24)).f
 const uid=()=>'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* calendar marks: settings.cal = {'2026-12-31':{m:[marks],n:note,l:remind n days before (-1 = off),at:day it was set,ok:1 once the reminder was read}} */
+const MARKS={hoa:['Hoa','<g fill="#E17A8D"><circle cx="12" cy="6" r="4.4"/><circle cx="17.7" cy="10.2" r="4.4"/><circle cx="15.5" cy="16.9" r="4.4"/><circle cx="8.5" cy="16.9" r="4.4"/><circle cx="6.3" cy="10.2" r="4.4"/></g><circle cx="12" cy="12" r="3.3" fill="#fff3c9"/>'],
+ sao:['Sao','<path fill="#f2b03a" stroke="#f2b03a" stroke-width="2.4" stroke-linejoin="round" d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z"/>'],
+ la:['Lá','<path fill="#4fb383" d="M20.5 3.5C9 3 3.5 8 4 16.5l-1.5 4 1.9.7 1.4-3.5C14.5 19.5 21 14 20.5 3.5z"/><path d="M6.5 16.5C9 12.5 12 9.8 16 7.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".8"/>'],
+ nuoc:['Giọt nước','<path fill="#4b9be8" d="M12 2.2C8 7.5 5 11 5 14.8a7 7 0 0 0 14 0C19 11 16 7.5 12 2.2z"/><path d="M8.6 14.8a3.5 3.5 0 0 0 2.6 3.3" stroke="#fff" stroke-width="1.7" stroke-linecap="round" fill="none" opacity=".85"/>'],
+ trang:['Trăng','<path fill="#9a83ea" d="M20.5 14.6A9 9 0 1 1 10.3 3a7.2 7.2 0 0 0 10.2 11.6z"/>']};
+const CALK=/^(\d{4})-(\d\d)-(\d\d)$/,LEADS=[[-1,'Không nhắc'],[0,'Nhắc đúng ngày'],[1,'Nhắc trước 1 ngày'],[2,'Nhắc trước 2 ngày'],[3,'Nhắc trước 3 ngày'],[7,'Nhắc trước 1 tuần']];
+const okLead=l=>LEADS.some(x=>x[0]===l)?l:1;
+const keyDate=k=>{const m=CALK.exec(k);return m?new Date(+m[1],m[2]-1,+m[3]):null;};
+function normCal(c){const o={};if(!c||typeof c!=='object'||Array.isArray(c))return o;
+  for(const k of Object.keys(c)){const v=c[k],d=keyDate(k);if(!d||todayKey(d)!==k||!v||typeof v!=='object')continue;
+    const m=[...new Set(Array.isArray(v.m)?v.m.filter(x=>typeof x==='string'&&/^[a-z]{1,12}$/.test(x)):[])].slice(0,8),n=String(v.n||'').slice(0,300);if(!m.length&&!n.trim())continue;
+    o[k]={m,n,l:okLead(v.l),at:CALK.test(v.at||'')?v.at:k};if(v.ok)o[k].ok=1;}
+  return o;}
+/* same three-way idea as the houses: each mark on its own, both notes kept when two devices wrote different ones */
+function mergeCal(base,a,b){const O=normCal(base),A=normCal(a),B=normCal(b),out={};
+  for(const k of new Set([...Object.keys(A),...Object.keys(B)])){const x=A[k]||{m:[],n:''},y=B[k]||{m:[],n:''},o=O[k]||{m:[],n:''},pick=f=>o[f]===y[f]?x[f]:y[f];
+    const m=[...new Set([...y.m,...x.m])].filter(t=>(x.m.includes(t)&&y.m.includes(t))||!o.m.includes(t));
+    let n;if(x.n===y.n||o.n===x.n)n=y.n;else if(o.n===y.n)n=x.n;else n=y.n.includes(x.n)?y.n:x.n.includes(y.n)?x.n:y.n+' · '+x.n;
+    out[k]={m,n,l:pick('l')??y.l??x.l,at:pick('at')??y.at??x.at,ok:pick('ok')};}
+  return normCal(out);}
 
 function norm(d){
   const o={id:String(d.id||uid()),name:String(d.name||'Nhà mới').slice(0,40),sub:String(d.sub||'').slice(0,80),
@@ -1663,15 +1738,16 @@ let setT;function saveSettings(){settingsDirty=true;clearTimeout(setT);if(store.
 function flushNow(){if(!ready)return;if(store.mode==='local'){if(dirty.size||settingsDirty)saveLocal();}else if(store.mode==='supa')keepPend();}
 addEventListener('pagehide',flushNow);document.addEventListener('visibilitychange',()=>{if(document.hidden)flushNow();else if(store.mode==='supa')wakeCloud();});
 let settingsDirty=false;
-function settingsPayload(){return JSON.parse(JSON.stringify({log:settings.log,total:settings.total||0,coins:settings.coins==null?null:settings.coins,items:settings.items||[],ring:islR,noff:settings.noff||[]}));}
+function settingsPayload(){return JSON.parse(JSON.stringify({log:settings.log,total:settings.total||0,coins:settings.coins==null?null:settings.coins,items:settings.items||[],ring:islR,noff:settings.noff||[],cal:settings.cal||{},calLead:okLead(settings.calLead)}));}
 function applySettings(d){if(!d)return;if(settingsDirty)return;settings.log=JSON.parse(JSON.stringify(d.log||{}));settings.total=+d.total||0;if(d.coins!=null)settings.coins=+d.coins||0;if(Array.isArray(d.noff))settings.noff=d.noff.filter(k=>NOTEF.some(f=>f[0]===k));
+  if(d.cal&&typeof d.cal==='object')settings.cal=normCal(d.cal);if(d.calLead!=null)settings.calLead=okLead(d.calLead);drawCal();
   if(d.ring!=null){const rr=Math.max(Math.min(RINGS.length-1,d.ring|0),ringNeed());if(rr!==islR)setRing(rr,false,!ready);}const L=RINGS[RINGS.length-1].H-.8;
   if(Array.isArray(d.items))settings.items=d.items.filter(it=>it&&ITEMS[it.k]).map(it=>({id:String(it.id||uid()),k:it.k,x:Math.max(-L,Math.min(L,+it.x||0)),z:Math.max(-L,Math.min(L,+it.z||0)),r:+it.r||0,placed:it.placed!==false}));
   ensureCoins();syncItems();drawToday();}
 function ensureCoins(){if(settings.coins==null)settings.coins=100+(settings.total||0);fmtCoins();}
 function lsPut(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
 function saveLocal(){return lsPut('island-ws-v1',Object.assign({houses:[...houses.values()].map(clean)},settingsPayload()));}
-function setLoaded(){if(ready)return;ready=true;okStatus();syncTags();if(!lsGet('island-hint')){toast('Bấm vào một ngôi nhà để mở · dấu + để xây nhà mới');lsSet('island-hint',1);}}
+function setLoaded(){if(ready)return;ready=true;drawCal();okStatus();syncTags();if(!lsGet('island-hint')){toast('Bấm vào một ngôi nhà để mở · dấu + để xây nhà mới');lsSet('island-hint',1);}}
 function fixPlots(){const used=new Set();for(const hs of houses.values()){if(hs.plot<0||hs.plot>=PLOTS.length||used.has(hs.plot)){const free=i=>!used.has(i)&&![...houses.values()].some(o=>o!==hs&&o.plot===i);let f=PLOTS.findIndex((_,i)=>i<NP()&&free(i));if(f<0)f=PLOTS.findIndex((_,i)=>free(i));hs.plot=f;}used.add(hs.plot);}}
 /* never hide a house: if a house sits on an outer plot (another device grew the island), open that ring here too */
 function ringNeed(){let need=0;for(const hs of houses.values())if(hs.plot>=0)need=Math.max(need,ringOf(hs.plot));return need;}
@@ -1804,7 +1880,8 @@ function mergeHouse(base,a,b,label){const O=base||{},pick=k=>base&&stable(O[k])=
 function mergeSettings(base,a,b){const O=base||{},n=(x,y,z)=>base?Math.max(0,(+x||0)+(+y||0)-(+z||0)):Math.max(+x||0,+y||0),out=Object.assign({},a,b);
   out.log={};for(const d of new Set([...Object.keys(a.log||{}),...Object.keys(b.log||{})])){const x=(a.log||{})[d]||{},y=(b.log||{})[d]||{},z=(O.log||{})[d]||{};out.log[d]={};for(const h2 of new Set([...Object.keys(x),...Object.keys(y)]))out.log[d][h2]=n(x[h2],y[h2],z[h2]);}
   out.total=n(a.total,b.total,O.total);out.coins=n(a.coins,b.coins,O.coins);out.items=mergeList(O.items,a.items,b.items,x=>x.id);
-  for(const k of['ring','noff'])if(base&&stable(O[k])===stable(b[k])&&a[k]!==undefined)out[k]=a[k];return out;}
+  for(const k of['ring','noff','calLead'])if(base&&stable(O[k])===stable(b[k])&&a[k]!==undefined)out[k]=a[k];
+  out.cal=a.cal===undefined?normCal(b.cal):mergeCal(O.cal,a.cal,b.cal);return out;}
 async function pullCloud(){const sb=store.sb,from=pushN;
   const data=need(await sb.from('houses').select('id,data,updated_at')),st=need(await sb.from('settings').select('data,updated_at').maybeSingle());
   const newer=id=>(pushed[id]||0)>from,list=[],got=new Set();
@@ -1813,7 +1890,9 @@ async function pullCloud(){const sb=store.sb,from=pushN;
   for(const hs of houses.values())if(!got.has(hs.id)&&newer(hs.id))list.push(clean(hs));
   for(const id of Object.keys(cache.h))if(!got.has(id)&&!newer(id))delete cache.h[id];
   applyHouses(list);
-  if(st&&!((pushed['*s']||0)>from)){if(!settingsDirty){applySettings(st.data||{});}cache.s={d:st.data||{},rev:st.updated_at};}
+  if(st&&!((pushed['*s']||0)>from)){if(!settingsDirty){applySettings(st.data||{});}cache.s={d:st.data||{},rev:st.updated_at};
+    /* a device still on an older build saves settings without the calendar: put the marks back */
+    if(!settingsDirty&&!(st.data||{}).cal&&Object.keys(settings.cal||{}).length)saveSettings();}
   ensureCoins();keepCache();}
 async function connectCloud(sb,user){
   const resume=!!cache&&cache.uid===user.id;
@@ -1856,19 +1935,20 @@ function putAll(list){const ids=new Set(list.map(d=>d.id));for(const id of[...ho
   for(const id of ids){delete pend.del[id];own.add('d'+id);dirty.delete(id);}
   applyHouses(list);for(const id of ids)save(id,0);if(openId){if(houses.has(openId))renderPanel();else closePanel();}}
 function restore(B,mode){const prev=backupData();if(!lsPut('island-before-restore',prev))throw new Error('full');
-  if(mode==='add')putAll([...houses.values()].map(hs=>{const m=B.houses.find(d=>d.id===hs.id);return m?mergeHouse(null,m,clean(hs),'bản sao lưu'):clean(hs);}).concat(B.houses.filter(d=>!houses.has(d.id))));
+  if(mode==='add')putAll([...houses.values()].map(hs=>{const m=B.houses.find(d=>d.id===hs.id);return m?mergeHouse(null,m,clean(hs),'bản sao lưu'):clean(hs);}).concat(B.houses.filter(d=>!houses.has(d.id)))),B.settings&&B.settings.cal&&(settings.cal=mergeCal(null,B.settings.cal,settings.cal),drawCal(),saveSettings());
   else{putAll(B.houses);if(B.settings){settingsDirty=false;applySettings(B.settings);saveSettings();}}}
 function undoRestore(){const P=lsGet('island-before-restore');if(!P)return;putAll(P.houses.map(normRow));settingsDirty=false;applySettings(P.settings);saveSettings();try{localStorage.removeItem('island-before-restore');}catch(e){}}
 const tellSize=l=>{const n=k=>l.reduce((a,d)=>a+d[k].length,0);return[[l.length,'nhà'],[n('pages'),'trang note'],[n('cards'),'thẻ'],[n('links'),'link'],[n('todos'),'việc']].filter(x=>x[0]).map(x=>x.join(' ')).join(', ');};
+const tellCal=c=>{const n=Object.keys(normCal(c)).length;return n?', '+n+' ngày đánh dấu':'';};
 function openBackup(){const at=lsGet('island-backup-at'),msg=h('p',{class:'msg','aria-live':'polite'}),file=h('input',{type:'file',accept:'.json,application/json',hidden:true,'aria-label':'File sao lưu'}),slot=h('div');
   const say=(t,ok)=>{msg.className='msg'+(ok?' ok':'');msg.textContent=t;};
-  const last=h('p',{class:'sub',style:'margin:-6px 0 12px',text:'Trên đảo đang có '+tellSize([...houses.values()].map(clean))+'.'+(at?' Lần tải gần nhất: '+new Date(at).toLocaleDateString('vi-VN')+'.':'')});
+  const last=h('p',{class:'sub',style:'margin:-6px 0 12px',text:'Trên đảo đang có '+tellSize([...houses.values()].map(clean))+tellCal(settings.cal)+'.'+(at?' Lần tải gần nhất: '+new Date(at).toLocaleDateString('vi-VN')+'.':'')});
   const undo=h('button',{class:'linkbtn',onclick:()=>{undoRestore();undo.hidden=true;slot.replaceChildren();say('Đảo đã về như trước lần nạp',true);}},'Quay về trước lần nạp gần nhất');undo.hidden=!lsGet('island-before-restore');
   file.onchange=async()=>{const f=file.files[0];file.value='';if(!f)return;slot.replaceChildren();say('');let B;
     try{const o=JSON.parse(await f.text());if(o.app!=='bloomwork'||!Array.isArray(o.houses)||!o.houses.length||o.houses.some(d=>!d||typeof d!=='object'||!d.id))throw 0;B={at:o.at,settings:o.settings&&typeof o.settings==='object'?o.settings:null,houses:o.houses.map(normRow)};}
     catch(e){say('File này không phải bản sao lưu của Bloomwork.');return;}
     const run=(m,t)=>{try{restore(B,m);slot.replaceChildren();undo.hidden=false;say(t,true);}catch(e){say('Chưa nạp được vì bộ nhớ trình duyệt đầy. Đảo vẫn như cũ.');}};
-    slot.replaceChildren(h('div',{class:'bkbox'},h('strong',{text:'Bản sao lưu ngày '+(B.at?new Date(B.at).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'}):'không rõ')}),h('span',{text:tellSize(B.houses)}),
+    slot.replaceChildren(h('div',{class:'bkbox'},h('strong',{text:'Bản sao lưu ngày '+(B.at?new Date(B.at).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'}):'không rõ')}),h('span',{text:tellSize(B.houses)+tellCal(B.settings&&B.settings.cal)}),
       h('button',{class:'btn',onclick:()=>run('add','Đã thêm những gì đang thiếu')},'Thêm những gì đang thiếu'),h('small',{text:'Giữ mọi thứ đang có. Trang nào khác nhau thì có cả hai bản.'}),
       h('button',{class:'btn ghost',onclick:()=>run('all','Đảo đã giống hệt bản sao lưu')},'Thay cả đảo bằng bản này'),h('small',{text:'Những gì viết sau bản sao lưu sẽ biến mất, nhưng còn quay lại được một lần.'})));};
   dlg.replaceChildren(h('h2',{},'Sao lưu đảo'),last,h('div',{class:'row2',style:'flex-wrap:wrap'},h('button',{class:'btn',onclick:async()=>{try{if(await backupSave())say('Đã tạo file sao lưu. Bạn cất file ở nơi an toàn nhé.',true);}catch(e){say('Trình duyệt này chưa cho tải file.');}}},'Tải file về máy'),h('button',{class:'btn ghost',onclick:()=>file.click()},'Nạp lại từ file'),file),
@@ -1888,6 +1968,12 @@ const GUIDE=[
 - **Số trên tên nhà:** là số việc chưa xong cộng với số thẻ đang cần ôn.
 - **Thu gọn thanh trên cùng:** bấm vào chữ **Bloomwork**, bấm lần nữa để mở ra. Trên điện thoại thanh này gọn sẵn, bấm vào là thấy đủ các nút.
 - **Bầu trời và mùa:** chọn ở góc trên bên phải, hoặc để tự đổi theo giờ và theo lịch.`],
+['Lịch và lời nhắc',`- **Mở lịch:** bấm ô ngày ở góc dưới bên phải đảo, bấm mũi tên xuống để thu gọn.
+- **Đánh dấu:** chọn một dấu (hoa, sao, lá, giọt nước, trăng) rồi chạm vào ngày. Chạm lần nữa để bỏ.
+- **Nhiều dấu một ngày:** chạm vào ngày đó, đổi dấu rồi chạm tiếp.
+- **Ghi một dòng:** gõ vào ô dưới lịch. Ngày có chữ thì có chấm nhỏ ở góc.
+- **Lời nhắc:** ngày sắp tới được nhắc trước 1 ngày. Đổi ngay cạnh tên ngày: đúng ngày, trước 2 hoặc 3 ngày, 1 tuần, hoặc không nhắc. App dùng lựa chọn đó cho những ngày bạn đánh dấu sau.
+- **Khi nào thấy lời nhắc:** khi app đang mở, hoặc lần mở kế tiếp. App đang đóng thì chưa gửi thông báo được.`],
 ['Trang ghi chú',`- **Sửa và Xem:** nút ở đầu trang đổi qua lại. Ở chế độ Xem, chữ hiện đẹp và bấm được ô tích.
 - **Định dạng:** \`# \` là tiêu đề lớn, \`## \` là tiêu đề nhỏ, \`- \` là gạch đầu dòng, \`**chữ**\` là in đậm, \`*chữ*\` là in nghiêng.
 - **Phóng to:** bấm nút mũi tên để note rộng cả bảng, bấm lại hoặc nhấn Esc để về như cũ.
@@ -1936,7 +2022,7 @@ const GUIDE=[
 - Nếu chưa bật đồng bộ, xoá dữ liệu trình duyệt là mất đảo, nên hãy sao lưu đều.`],
 ['Dùng trên nhiều máy',`- **Đồng bộ:** bấm **Đồng bộ** và làm theo các bước để nối kho Supabase miễn phí của bạn, rồi đăng nhập cùng tài khoản trên từng máy.
 - **Mất mạng:** cứ viết tiếp, chữ được giữ trên máy và tự gửi lên khi có mạng lại.
-- **Hai máy sửa cùng một trang:** app giữ cả hai, bản kia có thêm chữ "bản từ máy khác".
+- **Hai máy sửa cùng một trang:** app giữ cả hai, bản kia có thêm chữ "bản từ máy khác". Dấu trên lịch thì được gộp lại.
 - **Đăng xuất:** bấm **Đã đồng bộ** rồi chọn Đăng xuất.`],
 ['Cài lên máy như một app',`- **iPhone, iPad:** mở bằng Safari, bấm **Chia sẻ** rồi **Thêm vào MH chính**.
 - **Android:** mở bằng Chrome, bấm menu ba chấm rồi **Cài đặt ứng dụng**.
@@ -2006,6 +2092,63 @@ async function initStore(){
   }catch(e){clearTimeout(t);startLocal();}
 }
 
+/* ---------- calendar on the island ---------- */
+const mkSvg=k=>MARKS[k]?'<svg viewBox="0 0 24 24" aria-hidden="true">'+MARKS[k][1]+'</svg>':'';
+const WD=['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const addDays=(k,n)=>{const d=keyDate(k);d.setDate(d.getDate()+n);return todayKey(d);};
+const dayName=k=>{const d=keyDate(k);return WD[d.getDay()]+', '+d.getDate()+'/'+(d.getMonth()+1);};
+const markNames=v=>v.m.filter(x=>MARKS[x]).map(x=>MARKS[x][0].toLowerCase()).join(', ');
+var calOpen=false,calSel='',calTool='hoa',calDay='',calY=0,calM=0,calFocus='';
+function calInit(){const t=new Date();calDay=todayKey(t);calY=t.getFullYear();calM=t.getMonth();calFocus=calDay;const v=lsGet('island-cal-tool');if(MARKS[v])calTool=v;
+  $('#calst').replaceChildren(...Object.keys(MARKS).map(k=>{const b=h('button',{type:'button',role:'radio','aria-label':MARKS[k][0],title:MARKS[k][0],onclick:()=>{calTool=k;lsSet('island-cal-tool',k);drawCal();}});b.innerHTML=mkSvg(k);b.dataset.k=k;return b;}));
+  $('#calst').onkeydown=e=>{const i={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!i)return;e.preventDefault();const K=Object.keys(MARKS);calTool=K[(K.indexOf(calTool)+i+K.length)%K.length];lsSet('island-cal-tool',calTool);drawCal();$('#calst [aria-checked=true]').focus();};
+  const g=$('#calgrid');for(let i=0;i<42;i++){const b=h('button',{type:'button'},h('span',{}),h('span',{class:'mk'}));b.onclick=()=>calTap(b.dataset.k);b.addEventListener('animationend',()=>b.classList.remove('pop'));g.append(b);}
+  g.onkeydown=e=>{const n={ArrowRight:1,ArrowLeft:-1,ArrowDown:7,ArrowUp:-7}[e.key];if(!n&&e.key!=='PageUp'&&e.key!=='PageDown')return;e.preventDefault();
+    if(n)calGo(addDays(calFocus,n));else{const d=keyDate(calFocus),s=e.key==='PageDown'?1:-1,last=new Date(d.getFullYear(),d.getMonth()+s+1,0).getDate();calGo(todayKey(new Date(d.getFullYear(),d.getMonth()+s,Math.min(d.getDate(),last))));}
+    g.querySelector('[data-k="'+calFocus+'"]').focus();};
+  $('#callead').append(...LEADS.map(([v,t])=>h('option',{value:v,text:t})));
+  $('#callead').onchange=e=>{const v=(settings.cal||{})[calSel];settings.calLead=okLead(+e.target.value);if(v){v.l=settings.calLead;v.at=todayKey();delete v.ok;}saveSettings();drawCal();};
+  $('#calnote').oninput=e=>{if(!calSel||!ready)return;calSet(calSel,v=>{v.n=e.target.value;});};
+  $('#calnote').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)e.target.blur();};
+  const step=n=>{const d=new Date(calY,calM+n,1);calY=d.getFullYear();calM=d.getMonth();calFocus=todayKey(d);drawCal();};
+  $('#calprev').onclick=()=>step(-1);$('#calnext').onclick=()=>step(1);$('#calnow').onclick=()=>{calSel=calDay;calGo(calDay);$('#calnext').focus();};
+  $('#caltile').onclick=()=>{setCal(true,true);$('#calfold').focus({preventScroll:true});};$('#calfold').onclick=()=>{setCal(false,true);$('#caltile').focus({preventScroll:true});};
+  const o=lsGet('island-cal-open');setCal(!!o&&innerWidth>760&&innerHeight>=500);
+  addEventListener('resize',()=>{if(small&&calOpen&&!$('#pomo').classList.contains('mini'))setCal(false);});
+  const roll=()=>{const k=todayKey();if(k===calDay)return;const was=calSel===calDay&&document.activeElement!==$('#calnote');calDay=k;if(was){calSel=k;calGo(k);}else drawCal();};
+  setInterval(roll,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)roll();});}
+function setCal(on,keep){if(on&&small&&!$('#pomo').classList.contains('mini')){$('#pomo').classList.add('mini');lsSet('island-pomo-open',false);}
+  calOpen=on;$('#calbox').hidden=!on;$('#caltile').hidden=on;$('#caltile').setAttribute('aria-expanded',on);document.body.classList.toggle('calopen',on);if(keep)lsSet('island-cal-open',on);if(!on||!calSel){calSel=calDay;calGo(calDay);}else drawCal();}
+function calGo(k){const d=keyDate(k);calY=d.getFullYear();calM=d.getMonth();calFocus=k;drawCal();}
+/* change one day; a day with nothing left on it is removed */
+function calSet(k,f){const C=settings.cal=settings.cal||{},v=C[k]||{m:[],n:'',l:okLead(settings.calLead),at:todayKey()};f(v);if(v.m.length||v.n.trim())C[k]=v;else delete C[k];saveSettings();drawCal();}
+/* an empty day takes the mark at once; a day that already holds something is shown first, so a tap to read never wipes it */
+function calTap(k){if(!ready)return;const had=(settings.cal||{})[k],look=had&&calSel!==k;calSel=k;calFocus=k;const d=keyDate(k);calY=d.getFullYear();calM=d.getMonth();
+  if(look)return drawCal();let on=false;calSet(k,v=>{on=!v.m.includes(calTool);v.m=on?[...v.m,calTool]:v.m.filter(x=>x!==calTool);});
+  if(on){const b=$('#calgrid [data-k="'+k+'"]');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}}
+function drawCal(){if(!calDay)return;const C=settings.cal||{},t=keyDate(calDay),tv=C[calDay];
+  const tile=$('#caltile');tile.innerHTML='<small>'+(t.getDay()?'Thứ '+(t.getDay()+1):'CN')+'</small><b>'+t.getDate()+'</b><span class="mk">'+(tv?tv.m.slice(0,4).map(mkSvg).join(''):'')+'</span>';
+  tile.setAttribute('aria-label','Mở lịch, hôm nay '+dayName(calDay)+(tv?', '+[markNames(tv)&&'có dấu '+markNames(tv),tv.n].filter(Boolean).join(', '):''));
+  drawRem();if(!calOpen)return;
+  $('#calt').textContent='Tháng '+(calM+1)+', '+calY;$('#calnow').hidden=calY===t.getFullYear()&&calM===t.getMonth();
+  const first=new Date(calY,calM,1),off=(first.getDay()+6)%7,cells=[...$('#calgrid').children],keys=cells.map((_,i)=>todayKey(new Date(calY,calM,1-off+i)));if(!keys.includes(calFocus))calFocus=todayKey(first);
+  cells.forEach((b,i)=>{const k=keys[i],v=C[k],d=keyDate(k),cls={out:d.getMonth()!==calM,has:!!v,now:k===calDay,sel:k===calSel,nt:!!(v&&v.n.trim())};
+    b.dataset.k=k;for(const c in cls)b.classList.toggle(c,cls[c]);b.tabIndex=k===calFocus?0:-1;b.firstChild.textContent=d.getDate();const m=v?v.m.slice(0,3).map(mkSvg).join(''):'';if(b.lastChild._m!==m)b.lastChild.innerHTML=b.lastChild._m=m;
+    b.setAttribute('aria-label',dayName(k)+(k===calDay?', hôm nay':'')+(v&&markNames(v)?', có dấu '+markNames(v):'')+(v&&v.n?', '+v.n:''));b.setAttribute('aria-pressed',k===calSel);if(v&&v.n.trim())b.title=v.n;else b.removeAttribute('title');});
+  for(const b of $('#calst').children){const on=b.dataset.k===calTool;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;}
+  const v=C[calSel],n=$('#calnote'),x=v?v.n:'';$('#calname').textContent=dayName(calSel);if(n.value!==x&&!(n===document.activeElement&&n.value.trim()===x.trim()))n.value=x;
+  const s=$('#callead');s.hidden=!v||calSel<=calDay;s.value=okLead(v?v.l:settings.calLead);
+  const r=v&&v.l>=0&&!v.ok&&calSel>calDay?[addDays(calSel,-v.l),addDays(v.at,1)].sort()[1]:'';$('#calwhen').textContent=!r?'Chọn dấu rồi chạm ngày, chạm lại để bỏ':r<=calDay?'Đang nhắc':'App sẽ nhắc từ '+dayName(r);}
+/* reminders live in the app only: shown while it is open, or the next time it opens. A day set today waits until tomorrow. */
+function calDue(){const C=settings.cal||{};return Object.keys(C).filter(k=>{const v=C[k];return v.l>=0&&!v.ok&&calDay>v.at&&v.at<k&&dayDiff(k,calDay)<=v.l&&dayDiff(calDay,k)<=7;}).sort();}
+function drawRem(){const box=$('#calrem'),due=ready?calDue():[],show=due.slice(0,3),C=settings.cal||{},sig=JSON.stringify([calDay,due.length,show.map(k=>[k,C[k].m,C[k].n])]);box.hidden=!show.length;if(box._s===sig)return;box._s=sig;
+  const when=k=>{const n=dayDiff(k,calDay);return n===0?'Hôm nay':n===1?'Ngày mai':n>1?'Còn '+n+' ngày':n===-1?'Hôm qua':'Đã qua '+-n+' ngày';};
+  box.replaceChildren(h('ul',{class:'rl'},...show.map(k=>{const v=C[k],mk=h('span',{class:'mk'});mk.innerHTML=mkSvg(v.m.find(x=>MARKS[x])||'sao');
+    return h('li',{},h('button',{type:'button',onclick:()=>{calSel=k;setCal(true);calGo(k);}},mk,h('span',{},h('strong',{text:v.n.trim()||'Ngày bạn đã đánh dấu'}),h('small',{text:when(k)+' · '+dayName(k)}))));})),
+    due.length>show.length?h('small',{text:'Còn '+(due.length-show.length)+' ngày khác'}):'',
+    h('button',{type:'button',class:'cloudbtn',onclick:()=>{for(const k of show)if(settings.cal[k])settings.cal[k].ok=1;saveSettings();drawCal();}},'Đã biết'));}
+calInit();
+
 /* ---------- pomodoro ---------- */
 const LEN={25:[25,5],50:[50,10],15:[15,3]};
 let pomo=Object.assign({len:'25',phase:'focus',run:false,end:0,left:25*60,hid:''},lsGet('island-pomo')||{});
@@ -2033,7 +2176,7 @@ function drawPomo(){const s=pomo.run?Math.max(0,Math.ceil((pomo.end-Date.now())/
   $('#pomo').style.setProperty('--p',((full-s)/full).toFixed(3));}
 const setPomoOpen=o=>{$('#pomo').classList.toggle('mini',!o);lsSet('island-pomo-open',o);if(o)$('#pgo').focus();else $('#pmini').focus();};
 $('#plevP').onclick=()=>{previewT=12;updateLevel(false);toast('Xem trước đảo đầy đủ trong 12 giây');};
-$('#pmini').onclick=()=>setPomoOpen(true);$('#pclose').onclick=()=>setPomoOpen(false);
+$('#pmini').onclick=()=>{if(small)setCal(false);setPomoOpen(true);};$('#pclose').onclick=()=>setPomoOpen(false);
 if(lsGet('island-pomo-open'))$('#pomo').classList.remove('mini');
 function drawToday(){const k=todayKey(),d=settings.log[k]||{};const tot=Object.values(d).reduce((a,b)=>a+b,0);$('#ptoday').textContent='Hôm nay: '+tot+' phút tập trung';if(!settings.total){let all=0;for(const day of Object.values(settings.log))for(const v of Object.values(day))all+=v;settings.total=all;}updateLevel(false);}
 setInterval(()=>{if(pomo.run&&Date.now()>=pomo.end){const[f,b]=LEN[pomo.len];chime();
